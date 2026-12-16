@@ -174,7 +174,7 @@ The same contract, generated for other platforms. The contract itself is describ
 - Rust: [exponentialcms-client](https://crates.io/crates/exponentialcms-client) on crates.io
 - Go: [exponentialcms-client-go](https://pkg.go.dev/github.com/se7enxweb/exponentialcms-client-go)
 - PowerShell: [ExponentialCMS](https://www.powershellgallery.com/packages/ExponentialCMS) on the PowerShell Gallery, built on the .NET client
-- Kotlin and Java (Android, JVM): [exponentialcms-client-kotlin](https://github.com/se7enxweb/exponentialcms-client-kotlin)
+- Kotlin and Java (Android, JVM): [earth.exponential:exponentialcms-client](https://central.sonatype.com/artifact/earth.exponential/exponentialcms-client) on Maven Central
 - Swift and Objective-C: [exponentialcms-client-swift](https://swiftpackageindex.com/se7enxweb/exponentialcms-client-swift) for Swift Package Manager
 - C++/Qt (KDE): [exponentialcms-client-qt](https://github.com/se7enxweb/exponentialcms-client-qt)
 - Vala/GObject (GNOME): [exponentialcms-client-vala](https://github.com/se7enxweb/exponentialcms-client-vala)
