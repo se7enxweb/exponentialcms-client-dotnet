@@ -80,7 +80,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Publish with Native AOT
-        run: dotnet publish examples/ExponentialCMS.Example -c Release -r linux-x64 -p:PublishAot=true -o aot
+        run: dotnet publish examples/ExponentialCMS.Example -c Release -r linux-x64 -o aot
       - name: Run against the mock server
         run: |
           python tests/mock_server.py 8765 &

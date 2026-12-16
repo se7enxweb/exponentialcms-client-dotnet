@@ -163,6 +163,11 @@ namespace ExponentialCMS.Client
                 throw await CreateExceptionAsync(response, cancellationToken).ConfigureAwait(false);
             }
 
+            if (response.Content is null)
+            {
+                throw new ExponentialApiException(status, null, null, "The answer of " + uri.AbsolutePath + " is empty.");
+            }
+
             using var stream = await response.Content.ReadAsStreamAsync().ConfigureAwait(false);
             T? value;
             try
@@ -210,7 +215,7 @@ namespace ExponentialCMS.Client
             Problem? problem = null;
             try
             {
-                body = await response.Content.ReadAsStringAsync().ConfigureAwait(false);
+                body = response.Content is null ? null : await response.Content.ReadAsStringAsync().ConfigureAwait(false);
                 if (!string.IsNullOrWhiteSpace(body) && body.TrimStart().StartsWith("{", StringComparison.Ordinal))
                 {
                     problem = JsonSerializer.Deserialize(body, ExponentialJsonContext.Default.Problem);
@@ -339,7 +344,10 @@ namespace ExponentialCMS.Client
                 return values.FirstOrDefault();
             }
 
-            return response.Content.Headers.TryGetValues(name, out var contentValues) ? contentValues.FirstOrDefault() : null;
+            // .NET Framework leaves Content null on answers without a body (304).
+            return response.Content is not null && response.Content.Headers.TryGetValues(name, out var contentValues)
+                ? contentValues.FirstOrDefault()
+                : null;
         }
     }
 }
