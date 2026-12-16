@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  # The contract in schema/ is valid OpenAPI 3.1 and the generated code is what it generates.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install openapi-spec-validator==0.7.2
+      - run: python3 scripts/validate.py
+      - run: python3 scripts/generate.py
+      - name: The generated client is current
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then git status --short | head -40; git diff | head -80; echo "::error::run scripts/generate.py and commit the result"; exit 1; fi
+
+  # net8.0 and netstandard2.0 on Linux and Windows; on Windows the tests also run on .NET Framework 4.8 (net48, which
+  # takes the netstandard2.0 build). The tests run against tests/mock_server.py.
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build (warnings are errors)
+        run: dotnet build src/ExponentialCMS.Client -c Release -p:ContinuousIntegrationBuild=true
+      - name: Tests against the mock server
+        shell: bash
+        run: |
+          python tests/mock_server.py 8765 &
+          for i in $(seq 1 40); do curl -fs http://127.0.0.1:8765/api/content/v1/version >/dev/null && break; sleep 0.5; done
+          EXP_MOCK_URL=http://127.0.0.1:8765 dotnet test tests/ExponentialCMS.Client.Tests -c Release --logger "console;verbosity=normal"
+          status=$?
+          kill %1 || true
+          exit $status
+      - name: Pack
+        if: matrix.os == 'ubuntu-latest'
+        run: |
+          dotnet pack src/ExponentialCMS.Client -c Release -p:ContinuousIntegrationBuild=true -o out
+          ls -l out
+          unzip -l out/ExponentialCMS.Client.*[0-9].nupkg
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: nupkg
+          path: out/*
+
+  # The example compiled with Native AOT (no reflection anywhere) and run against the mock server.
+  aot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Publish with Native AOT
+        run: dotnet publish examples/ExponentialCMS.Example -c Release -r linux-x64 -p:PublishAot=true -o aot
+      - name: Run against the mock server
+        run: |
+          python tests/mock_server.py 8765 &
+          for i in $(seq 1 40); do curl -fs http://127.0.0.1:8765/api/content/v1/version >/dev/null && break; sleep 0.5; done
+          ./aot/ExponentialCMS.Example http://127.0.0.1:8765 2 fitness | tee run.txt
+          grep -q 'Running in winter' run.txt
+          grep -q 'Search "fitness": 2 hits' run.txt
