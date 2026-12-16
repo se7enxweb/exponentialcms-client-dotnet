@@ -216,7 +216,7 @@ namespace ExponentialCMS.Client
             try
             {
                 body = response.Content is null ? null : await response.Content.ReadAsStringAsync().ConfigureAwait(false);
-                if (!string.IsNullOrWhiteSpace(body) && body.TrimStart().StartsWith("{", StringComparison.Ordinal))
+                if (body is not null && body.TrimStart().StartsWith("{", StringComparison.Ordinal))
                 {
                     problem = JsonSerializer.Deserialize(body, ExponentialJsonContext.Default.Problem);
                 }
