@@ -1,0 +1,60 @@
+name: Publish
+
+# A tag v<version> on main whose version is the one in VERSION is built, tested and packed on GitHub-hosted runners,
+# becomes a GitHub release with the .nupkg and .snupkg attached, and is pushed to nuget.org as ExponentialCMS.Client.
+# nuget.org trusts this workflow through trusted publishing (GitHub OIDC): NuGet/login exchanges the run's OIDC token
+# for a short-lived API key of the nuget.org account ExponentialCMS. No API key is stored in this repository.
+# A published version is never changed or replaced; the next fix is the next version (0.0.9, 0.0.10).
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The tag is on main and is the version of VERSION
+        run: |
+          version=$(cat VERSION)
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then echo "::error::the tag $GITHUB_REF_NAME is not v$version"; exit 1; fi
+          git fetch --quiet origin main
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main || { echo "::error::the tag is not on main"; exit 1; }
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: dotnet build src/ExponentialCMS.Client -c Release -p:ContinuousIntegrationBuild=true
+      - name: Tests against the mock server
+        run: |
+          python3 tests/mock_server.py 8765 &
+          for i in $(seq 1 20); do curl -fs http://127.0.0.1:8765/api/content/v1/version >/dev/null && break; sleep 0.5; done
+          EXP_MOCK_URL=http://127.0.0.1:8765 dotnet test tests/ExponentialCMS.Client.Tests -c Release
+      - name: Pack
+        run: dotnet pack src/ExponentialCMS.Client -c Release --no-build -p:ContinuousIntegrationBuild=true -o out
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then echo "the release exists"; exit 0; fi
+          notes=$(awk "/^## $(cat VERSION)\$/{f=1;next} /^## /{f=0} f" CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" out/*.nupkg out/*.snupkg --title "$GITHUB_REF_NAME" --notes "$notes"
+      - name: nuget.org login (trusted publishing)
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ExponentialCMS
+      - name: Push to nuget.org
+        run: |
+          dotnet nuget push "out/*.nupkg" --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+            --source https://api.nuget.org/v3/index.json --skip-duplicate
