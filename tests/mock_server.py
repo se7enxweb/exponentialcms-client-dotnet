@@ -14,7 +14,7 @@ import urllib.parse
 
 HERE = pathlib.Path(__file__).parent
 VERSION = json.loads((HERE / "fixtures" / "version.json").read_text())
-CONTRACT = HERE.parent / "schema" / "exponential-core.openapi.json"
+CONTRACT = HERE.parent / "schema" / "exponential-extended.openapi.json"
 PREFIX = "/api/content/v1"
 GOOD_KEY = "Bearer expk_test"
 
@@ -152,7 +152,8 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 children = [c for c in ITEMS if c["location"]["parentId"] == location_id and c is not item]
                 return self.send(200, page(filter_classes(children, query), query, self.path))
         if route == ["resolve"]:
-            wanted = "/" + query.get("path", [""])[0].strip("/")
+            # urlAlias, as the kernel takes it; path is its deprecated name
+            wanted = "/" + (query.get("urlAlias") or query.get("path") or [""])[0].strip("/")
             for item in ITEMS:
                 if item["url"] == wanted:
                     return self.send(200, item, etag=f'"c{item["id"]}"')

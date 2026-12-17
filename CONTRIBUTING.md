@@ -3,7 +3,7 @@
 Pull requests are welcome at https://github.com/se7enxweb/exponentialcms-client-dotnet.
 
 - **Generated code is not edited by hand.** `src/ExponentialCMS.Client/Generated` is written by
-  `scripts/generate.py` from `schema/exponential-core.openapi.json`; change the script (or the contract, in the
+  `scripts/generate.py` from `schema/exponential-extended.openapi.json` (`CONTRACT=core|extended`, default extended); change the script (or the contract, in the
   kernel) and run it again. CI fails when the committed files differ from what the contract generates.
 - **Tests are part of the change.** A fix comes with a test that fails without it (`tests/ExponentialCMS.Client.Tests`,
   against a stub handler or `tests/mock_server.py`).

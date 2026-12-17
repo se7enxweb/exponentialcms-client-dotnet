@@ -1,8 +1,8 @@
 # exponentialcms-client-dotnet
 
 The .NET client of the [Exponential](https://github.com/se7enxweb/exponential) content REST API
-(`/api/content/v1`), generated from the kernel's headless contract: the OpenAPI 3.1 document every installation serves
-at `/api/openapi.json` and the kernel keeps as `share/api/exponential-core.openapi.json` (copied to `schema/`, with
+(`/api/content/v1`), generated from the kernel's extended headless contract: the OpenAPI 3.1 document of every kernel feature set,
+which the kernel keeps as `share/api/exponential-extended.openapi.json` (copied to `schema/`, with
 its source commit and schema hash in `schema/SOURCE.json`).
 
 NuGet package: **ExponentialCMS.Client**. Targets `net8.0` and `netstandard2.0`, so it runs on .NET 8 and later,
@@ -144,7 +144,7 @@ On `net8.0` the library is marked `IsAotCompatible` and builds without trimming 
 
 ## Your own classes
 
-This client covers the kernel's core contract: the operations and value types every installation has. For a site's
+This client covers the kernel's extended contract: the operations and value types of every kernel feature set. For a site's
 own document, save `https://www.example.com/api/openapi.json` and run `python3 scripts/generate.py <that file>
 <output directory>`.
 
@@ -211,7 +211,7 @@ The same contract, generated for other platforms. The contract itself is describ
 
 ## Versions
 
-The first version is 0.0.1 (`VERSION`). A version is a tag `v<version>` on `main`; the Publish workflow builds and
+The first version was 0.0.1; the current one is in `VERSION`. A version is a tag `v<version>` on `main`; the Publish workflow builds and
 tests it, attaches the `.nupkg` to a GitHub release and pushes it to nuget.org. A published version is never changed or
 replaced; the last position counts on (0.0.9, 0.0.10).
 

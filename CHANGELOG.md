@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.0.2
+
+- Updated: The client is generated from the kernel's extended contract `share/api/exponential-extended.openapi.json`
+  (schema `50720e4973cc`, se7enxweb/exponential `d867300022`), every kernel feature set, instead of the core document (schema
+  `da5fb4df49c5`). The scripts take `CONTRACT=core|extended`; this client defaults to extended.
+- Added: The operations of the editorial, media and access feature sets (drafts, versions, diff, locks, locations,
+  translations, approval, scheduling, preview tokens, uploads, image aliases and focal points, access checks) and every
+  other kernel feature set of the extended contract.
+- Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
+- Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
+  fields carry `<field>_tags`.
+- Updated: Parameters named like a C# keyword (`object` of the audit events, `checked` of the links list) are verbatim
+  identifiers (`@object`, `@checked`); `scripts/generate.py` handles every C# keyword this way.
+- Updated: The generated operations build their query in `queryParameters`, so a parameter named `query` (the
+  extended contract has two) no longer collides with it.
+- Updated: `Content` is no longer derived from `ContentBase` (the contract dropped `allOf`); `HasField`, `GetField`
+  and `GetText` are on both, sharing one implementation.
+
 ## 0.0.1
 
 - Added: The .NET client of the content REST API `/api/content/v1` (NuGet package `ExponentialCMS.Client`), generated
