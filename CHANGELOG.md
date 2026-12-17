@@ -11,6 +11,8 @@
 - Updated: `GET /resolve` takes `urlAlias`; `path` is deprecated and still accepted.
 - Updated: `Content` is one object schema instead of an `allOf`, every cacheable GET takes `If-None-Match`, and eztags
   fields carry `<field>_tags`.
+- Updated: Parameters named like a C# keyword (`object` of the audit events, `checked` of the links list) are verbatim
+  identifiers (`@object`, `@checked`); `scripts/generate.py` handles every C# keyword this way.
 
 ## 0.0.1
 

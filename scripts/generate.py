@@ -26,6 +26,22 @@ TYPE_NAMES = {"Version": "ContractVersion", "Range": "RangeOption"}
 PARAMETER_ENUM_NAMES = {"Sort": "SortField", "Order": "SortOrder"}
 # Parameter names that are C# keywords or read badly as one.
 PARAMETER_NAMES = {"class": "classes"}
+# The C# keywords: any other parameter named like one is written as a verbatim identifier (@object, @checked).
+CS_KEYWORDS = {
+    "abstract", "as", "base", "bool", "break", "byte", "case", "catch", "char", "checked", "class", "const",
+    "continue", "decimal", "default", "delegate", "do", "double", "else", "enum", "event", "explicit", "extern",
+    "false", "finally", "fixed", "float", "for", "foreach", "goto", "if", "implicit", "in", "int", "interface",
+    "internal", "is", "lock", "long", "namespace", "new", "null", "object", "operator", "out", "override", "params",
+    "private", "protected", "public", "readonly", "ref", "return", "sbyte", "sealed", "short", "sizeof",
+    "stackalloc", "static", "string", "struct", "switch", "this", "throw", "true", "try", "typeof", "uint", "ulong",
+    "unchecked", "unsafe", "ushort", "using", "virtual", "void", "volatile", "while",
+}
+
+
+def parameter_name(wire):
+    """The C# name of a parameter: PARAMETER_NAMES, else camel case, a keyword as a verbatim identifier."""
+    name = PARAMETER_NAMES.get(wire, camel(wire))
+    return "@" + name if name in CS_KEYWORDS else name
 # Query parameters that fall back to a client option when the caller passes none.
 PARAMETER_DEFAULTS = {"lang": "Options.Language", "imageAliases": "Options.ImageAliases"}
 VALUE_TYPES = {"long", "int", "double", "bool", "DateTimeOffset", "JsonElement"}
@@ -228,7 +244,7 @@ for path, item in doc.get("paths", {}).items():
             if p["in"] == "header":
                 continue
             schema = p.get("schema", {})
-            name = PARAMETER_NAMES.get(p["name"], camel(p["name"]))
+            name = parameter_name(p["name"])
             if schema.get("enum"):
                 component = ref.split("/")[-1] if ref else None
                 enum = PARAMETER_ENUM_NAMES.get(component) if component else None
@@ -275,9 +291,9 @@ for op in operations:
             if p["wire"] in PARAMETER_DEFAULTS:
                 value = f"{value} ?? {PARAMETER_DEFAULTS[p['wire']]}"
             query.append(f"            query.Add(\"{p['wire']}\", {value});")
-    path_expr = '"' + re.sub(r"\{([^}]+)\}", lambda m: '" + PathSegment(' + PARAMETER_NAMES.get(m.group(1), camel(m.group(1))) + ') + "', op["path"].lstrip("/")) + '"'
+    path_expr = '"' + re.sub(r"\{([^}]+)\}", lambda m: '" + PathSegment(' + parameter_name(m.group(1)) + ') + "', op["path"].lstrip("/")) + '"'
     path_expr = path_expr.replace(' + ""', "")
-    pdocs = "\n".join(f"        /// <param name=\"{p['name']}\">{xml(p['description'])}</param>" for p in params)
+    pdocs = "\n".join(f"        /// <param name=\"{p['name'].lstrip('@')}\">{xml(p['description'])}</param>" for p in params)
     name = pascal(op["id"])
     summary = doc_lines(op["summary"] or op["id"], "        ")
     remarks = f"        /// <remarks>\n{doc_lines(op['description'], '        ')}\n        /// </remarks>\n" if op["description"] else ""
