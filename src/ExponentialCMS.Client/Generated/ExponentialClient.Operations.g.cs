@@ -755,9 +755,9 @@ namespace ExponentialCMS.Client
         /// <param name="cancellationToken">Cancels the request.</param>
         /// <returns>The answer of <c>GET /audit/events</c>.</returns>
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
-        public async Task<AuditEvents> AuditEventsAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
+        public async Task<AuditEvents> AuditEventsAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? @object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
         {
-            var response = await AuditEventsWithResponseAsync(channel, name, user, login, object, target, result, severity, request, from, to, q, limit, offset, null, cancellationToken).ConfigureAwait(false);
+            var response = await AuditEventsWithResponseAsync(channel, name, user, login, @object, target, result, severity, request, from, to, q, limit, offset, null, cancellationToken).ConfigureAwait(false);
             return response.Value!;
         }
 
@@ -782,14 +782,14 @@ namespace ExponentialCMS.Client
         /// <param name="cancellationToken">Cancels the request.</param>
         /// <returns>The answer of <c>GET /audit/events</c> and its headers.</returns>
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
-        public Task<ExponentialResponse<AuditEvents>> AuditEventsWithResponseAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
+        public Task<ExponentialResponse<AuditEvents>> AuditEventsWithResponseAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? @object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var query = new QueryBuilder();
             query.Add("channel", channel);
             query.Add("name", name);
             query.Add("user", user);
             query.Add("login", login);
-            query.Add("object", object);
+            query.Add("object", @object);
             query.Add("target", target);
             query.Add("result", result);
             query.Add("severity", severity);
@@ -3762,9 +3762,9 @@ namespace ExponentialCMS.Client
         /// <param name="cancellationToken">Cancels the request.</param>
         /// <returns>The answer of <c>GET /links</c>.</returns>
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
-        public async Task<LinksList> LinksListAsync(bool? valid = null, LinksListChecked? checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
+        public async Task<LinksList> LinksListAsync(bool? valid = null, LinksListChecked? @checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, CancellationToken cancellationToken = default)
         {
-            var response = await LinksListWithResponseAsync(valid, checked, q, sort, limit, offset, null, cancellationToken).ConfigureAwait(false);
+            var response = await LinksListWithResponseAsync(valid, @checked, q, sort, limit, offset, null, cancellationToken).ConfigureAwait(false);
             return response.Value!;
         }
 
@@ -3781,11 +3781,11 @@ namespace ExponentialCMS.Client
         /// <param name="cancellationToken">Cancels the request.</param>
         /// <returns>The answer of <c>GET /links</c> and its headers.</returns>
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
-        public Task<ExponentialResponse<LinksList>> LinksListWithResponseAsync(bool? valid = null, LinksListChecked? checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
+        public Task<ExponentialResponse<LinksList>> LinksListWithResponseAsync(bool? valid = null, LinksListChecked? @checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var query = new QueryBuilder();
             query.Add("valid", valid);
-            query.Add("checked", checked.ToQueryValue());
+            query.Add("checked", @checked.ToQueryValue());
             query.Add("q", q);
             query.Add("sort", sort.ToQueryValue());
             query.Add("limit", limit);
