@@ -290,7 +290,7 @@ for op in operations:
             value = p["name"] + (".ToQueryValue()" if p["enum"] and not p["required"] else "")
             if p["wire"] in PARAMETER_DEFAULTS:
                 value = f"{value} ?? {PARAMETER_DEFAULTS[p['wire']]}"
-            query.append(f"            query.Add(\"{p['wire']}\", {value});")
+            query.append(f"            queryParameters.Add(\"{p['wire']}\", {value});")
     path_expr = '"' + re.sub(r"\{([^}]+)\}", lambda m: '" + PathSegment(' + parameter_name(m.group(1)) + ') + "', op["path"].lstrip("/")) + '"'
     path_expr = path_expr.replace(' + ""', "")
     pdocs = "\n".join(f"        /// <param name=\"{p['name'].lstrip('@')}\">{xml(p['description'])}</param>" for p in params)
@@ -325,11 +325,11 @@ for op in operations:
 {exc}
         public Task<ExponentialResponse<{result}>> {name}WithResponseAsync({', '.join(sig)}{', ' if sig else ''}{nm.lstrip(', ') + ', ' if nm else ''}{ct})
         {{
-            var query = new QueryBuilder();
+            var queryParameters = new QueryBuilder();
 {chr(10).join(query)}
-            return SendAsync({path_expr}, query, {'ifNoneMatch' if op['notModified'] else 'null'}, ExponentialJsonContext.Default.{result}, cancellationToken);
+            return SendAsync({path_expr}, queryParameters, {'ifNoneMatch' if op['notModified'] else 'null'}, ExponentialJsonContext.Default.{result}, cancellationToken);
         }}
-""".replace("{\n\n            var query", "{\n            var query").replace("new QueryBuilder();\n\n", "new QueryBuilder();\n"))
+""".replace("{\n\n            var queryParameters", "{\n            var queryParameters").replace("new QueryBuilder();\n\n", "new QueryBuilder();\n"))
 ops.append("    }\n}\n")
 
 serializable = sorted(set(classes) | {f"List<{c}>" for c in classes})

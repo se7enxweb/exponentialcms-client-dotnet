@@ -13,6 +13,8 @@
   fields carry `<field>_tags`.
 - Updated: Parameters named like a C# keyword (`object` of the audit events, `checked` of the links list) are verbatim
   identifiers (`@object`, `@checked`); `scripts/generate.py` handles every C# keyword this way.
+- Updated: The generated operations build their query in `queryParameters`, so a parameter named `query` (the
+  extended contract has two) no longer collides with it.
 
 ## 0.0.1
 
