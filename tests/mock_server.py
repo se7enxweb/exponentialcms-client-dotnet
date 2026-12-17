@@ -14,7 +14,7 @@ import urllib.parse
 
 HERE = pathlib.Path(__file__).parent
 VERSION = json.loads((HERE / "fixtures" / "version.json").read_text())
-CONTRACT = HERE.parent / "schema" / "exponential-core.openapi.json"
+CONTRACT = HERE.parent / "schema" / "exponential-extended.openapi.json"
 PREFIX = "/api/content/v1"
 GOOD_KEY = "Bearer expk_test"
 
