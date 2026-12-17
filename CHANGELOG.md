@@ -15,6 +15,8 @@
   identifiers (`@object`, `@checked`); `scripts/generate.py` handles every C# keyword this way.
 - Updated: The generated operations build their query in `queryParameters`, so a parameter named `query` (the
   extended contract has two) no longer collides with it.
+- Updated: `Content` is no longer derived from `ContentBase` (the contract dropped `allOf`); `HasField`, `GetField`
+  and `GetText` are on both, sharing one implementation.
 
 ## 0.0.1
 
