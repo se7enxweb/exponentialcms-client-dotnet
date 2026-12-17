@@ -40,9 +40,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccessCapabilities>> AccessCapabilitiesWithResponseAsync(string nodeIds, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("nodeIds", nodeIds);
-            return SendAsync("access/capabilities", query, ifNoneMatch, ExponentialJsonContext.Default.AccessCapabilities, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeIds", nodeIds);
+            return SendAsync("access/capabilities", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccessCapabilities, cancellationToken);
         }
 
         /// <summary>
@@ -71,9 +71,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccessChecks>> AccessCheckWithResponseAsync(string functions, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("functions", functions);
-            return SendAsync("access/check", query, ifNoneMatch, ExponentialJsonContext.Default.AccessChecks, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("functions", functions);
+            return SendAsync("access/check", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccessChecks, cancellationToken);
         }
 
         /// <summary>
@@ -100,8 +100,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountApiKeys>> AccountApiKeysListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/api-keys", query, ifNoneMatch, ExponentialJsonContext.Default.AccountApiKeys, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/api-keys", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountApiKeys, cancellationToken);
         }
 
         /// <summary>
@@ -127,8 +127,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountNewApiKey>> AccountApiKeysCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/api-keys", query, null, ExponentialJsonContext.Default.AccountNewApiKey, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/api-keys", queryParameters, null, ExponentialJsonContext.Default.AccountNewApiKey, cancellationToken);
         }
 
         /// <summary>
@@ -156,8 +156,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountRevokedApiKey>> AccountApiKeysRevokeWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/api-keys/" + PathSegment(id), query, null, ExponentialJsonContext.Default.AccountRevokedApiKey, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/api-keys/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.AccountRevokedApiKey, cancellationToken);
         }
 
         /// <summary>
@@ -183,8 +183,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountProfile>> AccountAvatarSetWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/avatar", query, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/avatar", queryParameters, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
         }
 
         /// <summary>
@@ -210,8 +210,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountProfile>> AccountAvatarDeleteWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/avatar", query, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/avatar", queryParameters, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
         }
 
         /// <summary>
@@ -237,8 +237,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountEmailChange>> AccountEmailChangeWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/email", query, null, ExponentialJsonContext.Default.AccountEmailChange, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/email", queryParameters, null, ExponentialJsonContext.Default.AccountEmailChange, cancellationToken);
         }
 
         /// <summary>
@@ -265,8 +265,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountDeletion>> AccountGdprDeletionStatusWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/gdpr/deletion", query, ifNoneMatch, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/gdpr/deletion", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
         }
 
         /// <summary>
@@ -292,8 +292,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountDeletion>> AccountGdprDeletionRequestWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/gdpr/deletion", query, null, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/gdpr/deletion", queryParameters, null, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
         }
 
         /// <summary>
@@ -319,8 +319,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountDeletion>> AccountGdprDeletionCancelWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/gdpr/deletion", query, null, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/gdpr/deletion", queryParameters, null, ExponentialJsonContext.Default.AccountDeletion, cancellationToken);
         }
 
         /// <summary>
@@ -347,8 +347,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountExport>> AccountGdprExportWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/gdpr/export", query, ifNoneMatch, ExponentialJsonContext.Default.AccountExport, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/gdpr/export", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountExport, cancellationToken);
         }
 
         /// <summary>
@@ -375,8 +375,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountMe>> AccountMeWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/me", query, ifNoneMatch, ExponentialJsonContext.Default.AccountMe, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/me", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountMe, cancellationToken);
         }
 
         /// <summary>
@@ -402,8 +402,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountPasswordChanged>> AccountPasswordChangeWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/password", query, null, ExponentialJsonContext.Default.AccountPasswordChanged, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/password", queryParameters, null, ExponentialJsonContext.Default.AccountPasswordChanged, cancellationToken);
         }
 
         /// <summary>
@@ -430,8 +430,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountPreferences>> AccountPreferencesGetWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/preferences", query, ifNoneMatch, ExponentialJsonContext.Default.AccountPreferences, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/preferences", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountPreferences, cancellationToken);
         }
 
         /// <summary>
@@ -457,8 +457,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountPreference>> AccountPreferencesSetWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/preferences", query, null, ExponentialJsonContext.Default.AccountPreference, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/preferences", queryParameters, null, ExponentialJsonContext.Default.AccountPreference, cancellationToken);
         }
 
         /// <summary>
@@ -485,8 +485,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountProfile>> AccountProfileGetWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/profile", query, ifNoneMatch, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/profile", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
         }
 
         /// <summary>
@@ -512,8 +512,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountProfile>> AccountProfileUpdateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/profile", query, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/profile", queryParameters, null, ExponentialJsonContext.Default.AccountProfile, cancellationToken);
         }
 
         /// <summary>
@@ -540,8 +540,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountSessions>> AccountSessionsListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/sessions", query, ifNoneMatch, ExponentialJsonContext.Default.AccountSessions, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/sessions", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AccountSessions, cancellationToken);
         }
 
         /// <summary>
@@ -567,8 +567,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountRevokedSessions>> AccountSessionsRevokeOthersWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/sessions/revoke-others", query, null, ExponentialJsonContext.Default.AccountRevokedSessions, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/sessions/revoke-others", queryParameters, null, ExponentialJsonContext.Default.AccountRevokedSessions, cancellationToken);
         }
 
         /// <summary>
@@ -596,8 +596,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AccountRevokedSessions>> AccountSessionsRevokeWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("account/sessions/" + PathSegment(id), query, null, ExponentialJsonContext.Default.AccountRevokedSessions, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("account/sessions/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.AccountRevokedSessions, cancellationToken);
         }
 
         /// <summary>
@@ -630,11 +630,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AnalyticsPopular>> AnalyticsPopularWithResponseAsync(int? subtree = null, string? classes = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("subtree", subtree);
-            query.Add("classes", classes);
-            query.Add("limit", limit);
-            return SendAsync("analytics/popular", query, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsPopular, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("limit", limit);
+            return SendAsync("analytics/popular", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsPopular, cancellationToken);
         }
 
         /// <summary>
@@ -667,11 +667,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AnalyticsPublishing>> AnalyticsPublishingWithResponseAsync(string from, string to, string? classes = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("from", from);
-            query.Add("to", to);
-            query.Add("classes", classes);
-            return SendAsync("analytics/publishing", query, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsPublishing, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("classes", classes);
+            return SendAsync("analytics/publishing", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsPublishing, cancellationToken);
         }
 
         /// <summary>
@@ -700,8 +700,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AnalyticsViewCount>> AnalyticsViewsWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("analytics/views/" + PathSegment(nodeId), query, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsViewCount, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("analytics/views/" + PathSegment(nodeId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AnalyticsViewCount, cancellationToken);
         }
 
         /// <summary>
@@ -728,8 +728,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AuditChains>> AuditChainsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("audit/chains", query, ifNoneMatch, ExponentialJsonContext.Default.AuditChains, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("audit/chains", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AuditChains, cancellationToken);
         }
 
         /// <summary>
@@ -784,22 +784,22 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AuditEvents>> AuditEventsWithResponseAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? @object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("channel", channel);
-            query.Add("name", name);
-            query.Add("user", user);
-            query.Add("login", login);
-            query.Add("object", @object);
-            query.Add("target", target);
-            query.Add("result", result);
-            query.Add("severity", severity);
-            query.Add("request", request);
-            query.Add("from", from);
-            query.Add("to", to);
-            query.Add("q", q);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("audit/events", query, ifNoneMatch, ExponentialJsonContext.Default.AuditEvents, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("channel", channel);
+            queryParameters.Add("name", name);
+            queryParameters.Add("user", user);
+            queryParameters.Add("login", login);
+            queryParameters.Add("object", @object);
+            queryParameters.Add("target", target);
+            queryParameters.Add("result", result);
+            queryParameters.Add("severity", severity);
+            queryParameters.Add("request", request);
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("audit/events", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AuditEvents, cancellationToken);
         }
 
         /// <summary>
@@ -828,8 +828,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<AuditEvent>> AuditEventWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("audit/events/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.AuditEvent, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("audit/events/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.AuditEvent, cancellationToken);
         }
 
         /// <summary>
@@ -862,11 +862,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BookmarksBookmarks>> BookmarksListWithResponseAsync(long? folderId = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("folderId", folderId);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("bookmarks/bookmarks", query, ifNoneMatch, ExponentialJsonContext.Default.BookmarksBookmarks, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("folderId", folderId);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("bookmarks/bookmarks", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BookmarksBookmarks, cancellationToken);
         }
 
         /// <summary>
@@ -892,8 +892,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BookmarksBookmark>> BookmarksAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bookmarks/bookmarks", query, null, ExponentialJsonContext.Default.BookmarksBookmark, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bookmarks/bookmarks", queryParameters, null, ExponentialJsonContext.Default.BookmarksBookmark, cancellationToken);
         }
 
         /// <summary>
@@ -921,8 +921,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BookmarksBookmarks>> BookmarksRemoveWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bookmarks/bookmarks/" + PathSegment(id), query, null, ExponentialJsonContext.Default.BookmarksBookmarks, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bookmarks/bookmarks/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.BookmarksBookmarks, cancellationToken);
         }
 
         /// <summary>
@@ -949,8 +949,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BookmarksFolders>> BookmarksFoldersWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bookmarks/folders", query, ifNoneMatch, ExponentialJsonContext.Default.BookmarksFolders, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bookmarks/folders", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BookmarksFolders, cancellationToken);
         }
 
         /// <summary>
@@ -977,8 +977,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJobTypes>> BulkContentJobTypesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bulk/content-job-types", query, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobTypes, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bulk/content-job-types", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobTypes, cancellationToken);
         }
 
         /// <summary>
@@ -1013,12 +1013,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJobPage>> BulkContentJobsListWithResponseAsync(BulkContentJobsListState? state = null, bool? all = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("state", state.ToQueryValue());
-            query.Add("all", all);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("bulk/content-jobs", query, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("state", state.ToQueryValue());
+            queryParameters.Add("all", all);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("bulk/content-jobs", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobPage, cancellationToken);
         }
 
         /// <summary>
@@ -1044,8 +1044,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJobStart>> BulkContentJobsStartWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bulk/content-jobs", query, null, ExponentialJsonContext.Default.BulkContentJobStart, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bulk/content-jobs", queryParameters, null, ExponentialJsonContext.Default.BulkContentJobStart, cancellationToken);
         }
 
         /// <summary>
@@ -1074,8 +1074,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJob>> BulkContentJobsGetWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bulk/content-jobs/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJob, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bulk/content-jobs/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJob, cancellationToken);
         }
 
         /// <summary>
@@ -1103,8 +1103,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJob>> BulkContentJobsCancelWithResponseAsync(string id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bulk/content-jobs/" + PathSegment(id) + "/cancel", query, null, ExponentialJsonContext.Default.BulkContentJob, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bulk/content-jobs/" + PathSegment(id) + "/cancel", queryParameters, null, ExponentialJsonContext.Default.BulkContentJob, cancellationToken);
         }
 
         /// <summary>
@@ -1133,8 +1133,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<BulkContentJobDownload>> BulkContentJobsDownloadWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("bulk/content-jobs/" + PathSegment(id) + "/download", query, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobDownload, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("bulk/content-jobs/" + PathSegment(id) + "/download", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.BulkContentJobDownload, cancellationToken);
         }
 
         /// <summary>
@@ -1160,8 +1160,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CachePurge>> CachePurgeWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("cache/purge", query, null, ExponentialJsonContext.Default.CachePurge, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("cache/purge", queryParameters, null, ExponentialJsonContext.Default.CachePurge, cancellationToken);
         }
 
         /// <summary>
@@ -1188,8 +1188,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CacheStatus>> CacheStatusWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("cache/status", query, ifNoneMatch, ExponentialJsonContext.Default.CacheStatus, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("cache/status", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CacheStatus, cancellationToken);
         }
 
         /// <summary>
@@ -1213,8 +1213,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentClassList>> ListClassesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("classes", query, ifNoneMatch, ExponentialJsonContext.Default.ContentClassList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("classes", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentClassList, cancellationToken);
         }
 
         /// <summary>
@@ -1240,8 +1240,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentClass>> GetClassWithResponseAsync(string identifier, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("classes/" + PathSegment(identifier), query, ifNoneMatch, ExponentialJsonContext.Default.ContentClass, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("classes/" + PathSegment(identifier), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentClass, cancellationToken);
         }
 
         /// <summary>
@@ -1268,8 +1268,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationGroups>> CollaborationGroupsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/groups", query, ifNoneMatch, ExponentialJsonContext.Default.CollaborationGroups, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/groups", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CollaborationGroups, cancellationToken);
         }
 
         /// <summary>
@@ -1295,8 +1295,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationGroup>> CollaborationGroupsCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/groups", query, null, ExponentialJsonContext.Default.CollaborationGroup, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/groups", queryParameters, null, ExponentialJsonContext.Default.CollaborationGroup, cancellationToken);
         }
 
         /// <summary>
@@ -1324,8 +1324,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationGroup>> CollaborationGroupsRenameWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/groups/" + PathSegment(id), query, null, ExponentialJsonContext.Default.CollaborationGroup, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/groups/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.CollaborationGroup, cancellationToken);
         }
 
         /// <summary>
@@ -1353,8 +1353,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationGroupDeleted>> CollaborationGroupsDeleteWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/groups/" + PathSegment(id), query, null, ExponentialJsonContext.Default.CollaborationGroupDeleted, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/groups/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.CollaborationGroupDeleted, cancellationToken);
         }
 
         /// <summary>
@@ -1395,15 +1395,15 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationItems>> CollaborationItemsWithResponseAsync(long? groupId = null, CollaborationItemsStatus? status = null, CollaborationItemsRole? role = null, string? type = null, CollaborationItemsRead? read = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("groupId", groupId);
-            query.Add("status", status.ToQueryValue());
-            query.Add("role", role.ToQueryValue());
-            query.Add("type", type);
-            query.Add("read", read.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("collaboration/items", query, ifNoneMatch, ExponentialJsonContext.Default.CollaborationItems, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("role", role.ToQueryValue());
+            queryParameters.Add("type", type);
+            queryParameters.Add("read", read.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("collaboration/items", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CollaborationItems, cancellationToken);
         }
 
         /// <summary>
@@ -1436,10 +1436,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationItemDetail>> CollaborationItemWithResponseAsync(int id, int? messageLimit = null, int? messageOffset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("messageLimit", messageLimit);
-            query.Add("messageOffset", messageOffset);
-            return SendAsync("collaboration/items/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.CollaborationItemDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("messageLimit", messageLimit);
+            queryParameters.Add("messageOffset", messageOffset);
+            return SendAsync("collaboration/items/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CollaborationItemDetail, cancellationToken);
         }
 
         /// <summary>
@@ -1467,8 +1467,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationItem>> CollaborationItemsMoveWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/items/" + PathSegment(id) + "/group", query, null, ExponentialJsonContext.Default.CollaborationItem, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/items/" + PathSegment(id) + "/group", queryParameters, null, ExponentialJsonContext.Default.CollaborationItem, cancellationToken);
         }
 
         /// <summary>
@@ -1496,8 +1496,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationMessage>> CollaborationMessagesAddWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/items/" + PathSegment(id) + "/messages", query, null, ExponentialJsonContext.Default.CollaborationMessage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/items/" + PathSegment(id) + "/messages", queryParameters, null, ExponentialJsonContext.Default.CollaborationMessage, cancellationToken);
         }
 
         /// <summary>
@@ -1525,8 +1525,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CollaborationItem>> CollaborationItemsMarkReadWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("collaboration/items/" + PathSegment(id) + "/read", query, null, ExponentialJsonContext.Default.CollaborationItem, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("collaboration/items/" + PathSegment(id) + "/read", queryParameters, null, ExponentialJsonContext.Default.CollaborationItem, cancellationToken);
         }
 
         /// <summary>
@@ -1553,8 +1553,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceBasketGetWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/basket", query, ifNoneMatch, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/basket", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1580,8 +1580,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceBasketCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/basket", query, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/basket", queryParameters, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1607,8 +1607,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceBasketAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/basket/lines", query, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/basket/lines", queryParameters, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1636,8 +1636,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceBasketUpdateWithResponseAsync(long lineId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/basket/lines/" + PathSegment(lineId), query, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/basket/lines/" + PathSegment(lineId), queryParameters, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1665,8 +1665,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceBasketRemoveWithResponseAsync(long lineId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/basket/lines/" + PathSegment(lineId), query, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/basket/lines/" + PathSegment(lineId), queryParameters, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1692,8 +1692,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceCheckout>> CommerceCheckoutStartWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/checkout", query, null, ExponentialJsonContext.Default.CommerceCheckout, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/checkout", queryParameters, null, ExponentialJsonContext.Default.CommerceCheckout, cancellationToken);
         }
 
         /// <summary>
@@ -1719,8 +1719,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceBasket>> CommerceCheckoutCancelWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/checkout/cancel", query, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/checkout/cancel", queryParameters, null, ExponentialJsonContext.Default.CommerceBasket, cancellationToken);
         }
 
         /// <summary>
@@ -1746,8 +1746,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceCheckout>> CommerceCheckoutConfirmWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/checkout/confirm", query, null, ExponentialJsonContext.Default.CommerceCheckout, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/checkout/confirm", queryParameters, null, ExponentialJsonContext.Default.CommerceCheckout, cancellationToken);
         }
 
         /// <summary>
@@ -1778,10 +1778,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceOrders>> CommerceOrdersWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("commerce/orders", query, ifNoneMatch, ExponentialJsonContext.Default.CommerceOrders, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("commerce/orders", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceOrders, cancellationToken);
         }
 
         /// <summary>
@@ -1810,8 +1810,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceOrderDetail>> CommerceOrderWithResponseAsync(long orderId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/orders/" + PathSegment(orderId), query, ifNoneMatch, ExponentialJsonContext.Default.CommerceOrderDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/orders/" + PathSegment(orderId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceOrderDetail, cancellationToken);
         }
 
         /// <summary>
@@ -1850,14 +1850,14 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceProducts>> CommerceProductsWithResponseAsync(long? parentNodeId = null, string? q = null, CommerceProductsSort? sort = null, string? currency = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("parentNodeId", parentNodeId);
-            query.Add("q", q);
-            query.Add("sort", sort.ToQueryValue());
-            query.Add("currency", currency);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("commerce/products", query, ifNoneMatch, ExponentialJsonContext.Default.CommerceProducts, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("parentNodeId", parentNodeId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("currency", currency);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("commerce/products", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceProducts, cancellationToken);
         }
 
         /// <summary>
@@ -1888,9 +1888,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceProductDetail>> CommerceProductWithResponseAsync(long nodeId, string? currency = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("currency", currency);
-            return SendAsync("commerce/products/" + PathSegment(nodeId), query, ifNoneMatch, ExponentialJsonContext.Default.CommerceProductDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("currency", currency);
+            return SendAsync("commerce/products/" + PathSegment(nodeId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceProductDetail, cancellationToken);
         }
 
         /// <summary>
@@ -1917,8 +1917,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceWishlist>> CommerceWishlistGetWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/wishlist", query, ifNoneMatch, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/wishlist", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
         }
 
         /// <summary>
@@ -1944,8 +1944,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceWishlist>> CommerceWishlistAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/wishlist/items", query, null, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/wishlist/items", queryParameters, null, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
         }
 
         /// <summary>
@@ -1973,8 +1973,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommerceWishlist>> CommerceWishlistRemoveWithResponseAsync(long itemId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("commerce/wishlist/items/" + PathSegment(itemId), query, null, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("commerce/wishlist/items/" + PathSegment(itemId), queryParameters, null, ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
         }
 
         /// <summary>
@@ -2009,12 +2009,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityEntries>> CommunityCommentsListWithResponseAsync(long nodeId, CommunityCommentsListOrder? order = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("nodeId", nodeId);
-            query.Add("order", order.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("community/comments", query, ifNoneMatch, ExponentialJsonContext.Default.CommunityEntries, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("community/comments", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommunityEntries, cancellationToken);
         }
 
         /// <summary>
@@ -2040,8 +2040,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityEntry>> CommunityCommentsAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("community/comments", query, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("community/comments", queryParameters, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
         }
 
         /// <summary>
@@ -2069,8 +2069,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityEntry>> CommunityCommentsModerateWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("community/comments/" + PathSegment(nodeId) + "/moderate", query, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("community/comments/" + PathSegment(nodeId) + "/moderate", queryParameters, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
         }
 
         /// <summary>
@@ -2099,8 +2099,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityPollResults>> CommunityPollsResultsWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("community/polls/" + PathSegment(nodeId) + "/results", query, ifNoneMatch, ExponentialJsonContext.Default.CommunityPollResults, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("community/polls/" + PathSegment(nodeId) + "/results", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommunityPollResults, cancellationToken);
         }
 
         /// <summary>
@@ -2131,10 +2131,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityReviews>> CommunityReviewsListWithResponseAsync(long nodeId, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("nodeId", nodeId);
-            query.Add("limit", limit);
-            return SendAsync("community/reviews", query, ifNoneMatch, ExponentialJsonContext.Default.CommunityReviews, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("limit", limit);
+            return SendAsync("community/reviews", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.CommunityReviews, cancellationToken);
         }
 
         /// <summary>
@@ -2160,8 +2160,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<CommunityEntry>> CommunityReviewsAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("community/reviews", query, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("community/reviews", queryParameters, null, ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
         }
 
         /// <summary>
@@ -2191,10 +2191,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<Content>> GetContentByRemoteIdWithResponseAsync(string remoteId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            return SendAsync("content/remote/" + PathSegment(remoteId), query, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            return SendAsync("content/remote/" + PathSegment(remoteId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
         /// <summary>
@@ -2224,10 +2224,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<Content>> GetContentWithResponseAsync(long contentId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            return SendAsync("content/" + PathSegment(contentId), query, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            return SendAsync("content/" + PathSegment(contentId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
         /// <summary>
@@ -2262,12 +2262,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentclassesList>> ContentclassesListWithResponseAsync(long? groupId = null, string? q = null, string? remoteId = null, bool? container = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("groupId", groupId);
-            query.Add("q", q);
-            query.Add("remoteId", remoteId);
-            query.Add("container", container);
-            return SendAsync("contentclasses", query, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("remoteId", remoteId);
+            queryParameters.Add("container", container);
+            return SendAsync("contentclasses", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesList, cancellationToken);
         }
 
         /// <summary>
@@ -2294,8 +2294,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentclassesDatatypes>> ContentclassesDatatypesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("contentclasses/datatypes", query, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesDatatypes, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("contentclasses/datatypes", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesDatatypes, cancellationToken);
         }
 
         /// <summary>
@@ -2322,8 +2322,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentclassesGroups>> ContentclassesGroupsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("contentclasses/groups", query, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesGroups, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("contentclasses/groups", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesGroups, cancellationToken);
         }
 
         /// <summary>
@@ -2352,8 +2352,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentclassesClass>> ContentclassesGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("contentclasses/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesClass, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("contentclasses/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentclassesClass, cancellationToken);
         }
 
         /// <summary>
@@ -2381,8 +2381,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialInboxItem>> EditorialApprovalApproveWithResponseAsync(long itemId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/approve", query, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/approve", queryParameters, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
         }
 
         /// <summary>
@@ -2410,8 +2410,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialInboxItem>> EditorialApprovalCommentWithResponseAsync(long itemId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/comments", query, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/comments", queryParameters, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
         }
 
         /// <summary>
@@ -2439,8 +2439,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialInboxItem>> EditorialApprovalRejectWithResponseAsync(long itemId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/reject", query, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/approvals/" + PathSegment(itemId) + "/reject", queryParameters, null, ExponentialJsonContext.Default.EditorialInboxItem, cancellationToken);
         }
 
         /// <summary>
@@ -2467,8 +2467,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialCapabilities>> EditorialCapabilitiesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/capabilities", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialCapabilities, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/capabilities", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialCapabilities, cancellationToken);
         }
 
         /// <summary>
@@ -2494,8 +2494,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialContentCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/content", query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/content", queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2532,13 +2532,13 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialInbox>> EditorialInboxWithResponseAsync(EditorialInboxStatus? status = null, EditorialInboxRole? role = null, string? type = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("status", status.ToQueryValue());
-            query.Add("role", role.ToQueryValue());
-            query.Add("type", type);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("editorial/inbox", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialInbox, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("role", role.ToQueryValue());
+            queryParameters.Add("type", type);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("editorial/inbox", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialInbox, cancellationToken);
         }
 
         /// <summary>
@@ -2566,8 +2566,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialLocationRemoveWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/locations/" + PathSegment(nodeId), query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/locations/" + PathSegment(nodeId), queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2595,8 +2595,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialLocationHideWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/hide", query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/hide", queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2624,8 +2624,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialLocationMoveWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/move", query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/move", queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2653,8 +2653,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialLocationRevealWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/reveal", query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/locations/" + PathSegment(nodeId) + "/reveal", queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2685,10 +2685,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialMyDraftPage>> EditorialMyDraftsWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("editorial/my-drafts", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialMyDraftPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("editorial/my-drafts", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialMyDraftPage, cancellationToken);
         }
 
         /// <summary>
@@ -2723,11 +2723,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialDiff>> EditorialDiffWithResponseAsync(long objectId, int from, int? to = null, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("from", from);
-            query.Add("to", to);
-            query.Add("language", language);
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/diff", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialDiff, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("language", language);
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/diff", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialDiff, cancellationToken);
         }
 
         /// <summary>
@@ -2755,8 +2755,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialVersion>> EditorialDraftsCreateWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/drafts", query, null, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/drafts", queryParameters, null, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
         }
 
         /// <summary>
@@ -2785,8 +2785,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialEditing>> EditorialEditingWithResponseAsync(long objectId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/editing", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialEditing, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/editing", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialEditing, cancellationToken);
         }
 
         /// <summary>
@@ -2814,8 +2814,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialLocationAddWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/locations", query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/locations", queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -2846,9 +2846,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialLock>> EditorialLockGetWithResponseAsync(long objectId, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("language", language);
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
         }
 
         /// <summary>
@@ -2876,8 +2876,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialLock>> EditorialLockAcquireWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock", query, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock", queryParameters, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
         }
 
         /// <summary>
@@ -2905,8 +2905,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialLock>> EditorialLockForceReleaseWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock/force-release", query, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock/force-release", queryParameters, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
         }
 
         /// <summary>
@@ -2934,8 +2934,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialLock>> EditorialLockReleaseWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock/release", query, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/lock/release", queryParameters, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
         }
 
         /// <summary>
@@ -2964,8 +2964,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialSchedule>> EditorialScheduleWithResponseAsync(long objectId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/schedule", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialSchedule, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/schedule", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialSchedule, cancellationToken);
         }
 
         /// <summary>
@@ -2995,8 +2995,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialTranslationAddWithResponseAsync(long objectId, string language, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/translations/" + PathSegment(language), query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/translations/" + PathSegment(language), queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -3026,8 +3026,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialContentResult>> EditorialTranslationRemoveWithResponseAsync(long objectId, string language, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/translations/" + PathSegment(language), query, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/translations/" + PathSegment(language), queryParameters, null, ExponentialJsonContext.Default.EditorialContentResult, cancellationToken);
         }
 
         /// <summary>
@@ -3062,11 +3062,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialVersionPage>> EditorialVersionsWithResponseAsync(long objectId, EditorialVersionsStatus? status = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("status", status.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialVersionPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialVersionPage, cancellationToken);
         }
 
         /// <summary>
@@ -3097,8 +3097,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialVersion>> EditorialVersionWithResponseAsync(long objectId, int version, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version), query, ifNoneMatch, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
         }
 
         /// <summary>
@@ -3128,8 +3128,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialVersion>> EditorialDraftsDiscardWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/discard", query, null, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/discard", queryParameters, null, ExponentialJsonContext.Default.EditorialVersion, cancellationToken);
         }
 
         /// <summary>
@@ -3162,9 +3162,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialForm>> EditorialDraftsFormWithResponseAsync(long objectId, int version, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("language", language);
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/form", query, ifNoneMatch, ExponentialJsonContext.Default.EditorialForm, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/form", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EditorialForm, cancellationToken);
         }
 
         /// <summary>
@@ -3194,8 +3194,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialPreviewToken>> EditorialPreviewTokenWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/preview-token", query, null, ExponentialJsonContext.Default.EditorialPreviewToken, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/preview-token", queryParameters, null, ExponentialJsonContext.Default.EditorialPreviewToken, cancellationToken);
         }
 
         /// <summary>
@@ -3225,8 +3225,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialScheduleResult>> EditorialDraftsPublishWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/publish", query, null, ExponentialJsonContext.Default.EditorialScheduleResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/publish", queryParameters, null, ExponentialJsonContext.Default.EditorialScheduleResult, cancellationToken);
         }
 
         /// <summary>
@@ -3256,8 +3256,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EditorialScheduleResult>> EditorialScheduleSetWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/schedule", query, null, ExponentialJsonContext.Default.EditorialScheduleResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/schedule", queryParameters, null, ExponentialJsonContext.Default.EditorialScheduleResult, cancellationToken);
         }
 
         /// <summary>
@@ -3294,13 +3294,13 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EventsFeed>> EventsFeedWithResponseAsync(string? after = null, string? events = null, string? classes = null, long? subtreeId = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("after", after);
-            query.Add("events", events);
-            query.Add("classes", classes);
-            query.Add("subtreeId", subtreeId);
-            query.Add("limit", limit);
-            return SendAsync("events/feed", query, ifNoneMatch, ExponentialJsonContext.Default.EventsFeed, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("after", after);
+            queryParameters.Add("events", events);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("subtreeId", subtreeId);
+            queryParameters.Add("limit", limit);
+            return SendAsync("events/feed", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EventsFeed, cancellationToken);
         }
 
         /// <summary>
@@ -3327,8 +3327,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<EventsKinds>> EventsKindsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("events/kinds", query, ifNoneMatch, ExponentialJsonContext.Default.EventsKinds, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("events/kinds", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.EventsKinds, cancellationToken);
         }
 
         /// <summary>
@@ -3354,8 +3354,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ExportPdfStart>> ExportPdfWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("export/pdf", query, null, ExponentialJsonContext.Default.ExportPdfStart, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("export/pdf", queryParameters, null, ExponentialJsonContext.Default.ExportPdfStart, cancellationToken);
         }
 
         /// <summary>
@@ -3384,8 +3384,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ExportPdfJob>> ExportPdfJobWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("export/pdf/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.ExportPdfJob, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("export/pdf/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ExportPdfJob, cancellationToken);
         }
 
         /// <summary>
@@ -3414,8 +3414,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ExportPdfDownload>> ExportPdfDownloadWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("export/pdf/" + PathSegment(id) + "/download", query, ifNoneMatch, ExponentialJsonContext.Default.ExportPdfDownload, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("export/pdf/" + PathSegment(id) + "/download", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ExportPdfDownload, cancellationToken);
         }
 
         /// <summary>
@@ -3442,8 +3442,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<FeedsFeeds>> FeedsListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("feeds/feeds", query, ifNoneMatch, ExponentialJsonContext.Default.FeedsFeeds, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("feeds/feeds", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.FeedsFeeds, cancellationToken);
         }
 
         /// <summary>
@@ -3472,8 +3472,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<FeedsJsonFeed>> FeedsItemsWithResponseAsync(string name, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("feeds/feeds/" + PathSegment(name), query, ifNoneMatch, ExponentialJsonContext.Default.FeedsJsonFeed, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("feeds/feeds/" + PathSegment(name), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.FeedsJsonFeed, cancellationToken);
         }
 
         /// <summary>
@@ -3502,8 +3502,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<FormsDefinition>> FormsDefinitionWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("forms/forms/" + PathSegment(nodeId), query, ifNoneMatch, ExponentialJsonContext.Default.FormsDefinition, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("forms/forms/" + PathSegment(nodeId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.FormsDefinition, cancellationToken);
         }
 
         /// <summary>
@@ -3536,10 +3536,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<FormsSubmissions>> FormsSubmissionsWithResponseAsync(long nodeId, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("forms/forms/" + PathSegment(nodeId) + "/submissions", query, ifNoneMatch, ExponentialJsonContext.Default.FormsSubmissions, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("forms/forms/" + PathSegment(nodeId) + "/submissions", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.FormsSubmissions, cancellationToken);
         }
 
         /// <summary>
@@ -3567,8 +3567,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<FormsSubmitted>> FormsSubmitWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("forms/forms/" + PathSegment(nodeId) + "/submissions", query, null, ExponentialJsonContext.Default.FormsSubmitted, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("forms/forms/" + PathSegment(nodeId) + "/submissions", queryParameters, null, ExponentialJsonContext.Default.FormsSubmitted, cancellationToken);
         }
 
         /// <summary>
@@ -3595,8 +3595,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<HealthLive>> HealthLiveWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("health/live", query, ifNoneMatch, ExponentialJsonContext.Default.HealthLive, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("health/live", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.HealthLive, cancellationToken);
         }
 
         /// <summary>
@@ -3623,8 +3623,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<HealthReady>> HealthReadyWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("health/ready", query, ifNoneMatch, ExponentialJsonContext.Default.HealthReady, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("health/ready", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.HealthReady, cancellationToken);
         }
 
         /// <summary>
@@ -3651,8 +3651,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<HealthStatus>> HealthStatusWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("health/status", query, ifNoneMatch, ExponentialJsonContext.Default.HealthStatus, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("health/status", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.HealthStatus, cancellationToken);
         }
 
         /// <summary>
@@ -3683,10 +3683,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<I18nCoverage>> I18nCoverageWithResponseAsync(int? subtree = null, bool? all = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("subtree", subtree);
-            query.Add("all", all);
-            return SendAsync("i18n/coverage", query, ifNoneMatch, ExponentialJsonContext.Default.I18nCoverage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("all", all);
+            return SendAsync("i18n/coverage", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.I18nCoverage, cancellationToken);
         }
 
         /// <summary>
@@ -3713,8 +3713,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<I18nLanguages>> I18nLanguagesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("i18n/languages", query, ifNoneMatch, ExponentialJsonContext.Default.I18nLanguages, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("i18n/languages", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.I18nLanguages, cancellationToken);
         }
 
         /// <summary>
@@ -3743,8 +3743,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<I18nStatus>> I18nStatusWithResponseAsync(long contentId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("i18n/status/" + PathSegment(contentId), query, ifNoneMatch, ExponentialJsonContext.Default.I18nStatus, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("i18n/status/" + PathSegment(contentId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.I18nStatus, cancellationToken);
         }
 
         /// <summary>
@@ -3783,14 +3783,14 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<LinksList>> LinksListWithResponseAsync(bool? valid = null, LinksListChecked? @checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("valid", valid);
-            query.Add("checked", @checked.ToQueryValue());
-            query.Add("q", q);
-            query.Add("sort", sort.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("links", query, ifNoneMatch, ExponentialJsonContext.Default.LinksList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("valid", valid);
+            queryParameters.Add("checked", @checked.ToQueryValue());
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("links", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.LinksList, cancellationToken);
         }
 
         /// <summary>
@@ -3819,8 +3819,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<LinksDetail>> LinksGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("links/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.LinksDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("links/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.LinksDetail, cancellationToken);
         }
 
         /// <summary>
@@ -3848,8 +3848,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<LinksLink>> LinksSetValidWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("links/" + PathSegment(id), query, null, ExponentialJsonContext.Default.LinksLink, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("links/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.LinksLink, cancellationToken);
         }
 
         /// <summary>
@@ -3879,10 +3879,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<Content>> GetLocationWithResponseAsync(long locationId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            return SendAsync("locations/" + PathSegment(locationId), query, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            return SendAsync("locations/" + PathSegment(locationId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
         /// <summary>
@@ -3926,17 +3926,17 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentPage>> ListChildrenWithResponseAsync(long locationId, string? lang = null, string? imageAliases = null, int? limit = null, int? offset = null, string? cursor = null, SortField? sort = null, SortOrder? order = null, string? classes = null, int? depth = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            query.Add("cursor", cursor);
-            query.Add("sort", sort.ToQueryValue());
-            query.Add("order", order.ToQueryValue());
-            query.Add("class", classes);
-            query.Add("depth", depth);
-            return SendAsync("locations/" + PathSegment(locationId) + "/children", query, ifNoneMatch, ExponentialJsonContext.Default.ContentPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("cursor", cursor);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("class", classes);
+            queryParameters.Add("depth", depth);
+            return SendAsync("locations/" + PathSegment(locationId) + "/children", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentPage, cancellationToken);
         }
 
         /// <summary>
@@ -3962,8 +3962,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MailpreferencesLink>> MailpreferencesRequestLinkWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("mailpreferences/link", query, null, ExponentialJsonContext.Default.MailpreferencesLink, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("mailpreferences/link", queryParameters, null, ExponentialJsonContext.Default.MailpreferencesLink, cancellationToken);
         }
 
         /// <summary>
@@ -3992,9 +3992,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesGetWithResponseAsync(string? token = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("token", token);
-            return SendAsync("mailpreferences/preferences", query, ifNoneMatch, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("token", token);
+            return SendAsync("mailpreferences/preferences", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
         /// <summary>
@@ -4020,8 +4020,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesSetWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("mailpreferences/preferences", query, null, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("mailpreferences/preferences", queryParameters, null, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
         /// <summary>
@@ -4047,8 +4047,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesUnsubscribeAllWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("mailpreferences/unsubscribe", query, null, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("mailpreferences/unsubscribe", queryParameters, null, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
         /// <summary>
@@ -4075,8 +4075,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaAliases>> MediaAliasesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("media/aliases", query, ifNoneMatch, ExponentialJsonContext.Default.MediaAliases, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("media/aliases", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.MediaAliases, cancellationToken);
         }
 
         /// <summary>
@@ -4109,9 +4109,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaMetadata>> MediaMetadataWithResponseAsync(long contentId, string attribute, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("language", language);
-            return SendAsync("media/files/" + PathSegment(contentId) + "/" + PathSegment(attribute), query, ifNoneMatch, ExponentialJsonContext.Default.MediaMetadata, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
+            return SendAsync("media/files/" + PathSegment(contentId) + "/" + PathSegment(attribute), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.MediaMetadata, cancellationToken);
         }
 
         /// <summary>
@@ -4146,10 +4146,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaImage>> MediaImageWithResponseAsync(long contentId, string attribute, string? language = null, string? aliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("language", language);
-            query.Add("aliases", aliases);
-            return SendAsync("media/images/" + PathSegment(contentId) + "/" + PathSegment(attribute), query, ifNoneMatch, ExponentialJsonContext.Default.MediaImage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
+            queryParameters.Add("aliases", aliases);
+            return SendAsync("media/images/" + PathSegment(contentId) + "/" + PathSegment(attribute), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.MediaImage, cancellationToken);
         }
 
         /// <summary>
@@ -4179,8 +4179,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaFocalPointResult>> MediaFocalPointSetWithResponseAsync(long contentId, string attribute, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("media/images/" + PathSegment(contentId) + "/" + PathSegment(attribute) + "/focal-point", query, null, ExponentialJsonContext.Default.MediaFocalPointResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("media/images/" + PathSegment(contentId) + "/" + PathSegment(attribute) + "/focal-point", queryParameters, null, ExponentialJsonContext.Default.MediaFocalPointResult, cancellationToken);
         }
 
         /// <summary>
@@ -4206,8 +4206,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaUploadSigned>> MediaUploadSignWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("media/uploads", query, null, ExponentialJsonContext.Default.MediaUploadSigned, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("media/uploads", queryParameters, null, ExponentialJsonContext.Default.MediaUploadSigned, cancellationToken);
         }
 
         /// <summary>
@@ -4236,8 +4236,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaUpload>> MediaUploadStatusWithResponseAsync(string uploadId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("media/uploads/" + PathSegment(uploadId), query, ifNoneMatch, ExponentialJsonContext.Default.MediaUpload, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("media/uploads/" + PathSegment(uploadId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.MediaUpload, cancellationToken);
         }
 
         /// <summary>
@@ -4265,8 +4265,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<MediaUpload>> MediaUploadCommitWithResponseAsync(string uploadId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("media/uploads/" + PathSegment(uploadId) + "/commit", query, null, ExponentialJsonContext.Default.MediaUpload, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("media/uploads/" + PathSegment(uploadId) + "/commit", queryParameters, null, ExponentialJsonContext.Default.MediaUpload, cancellationToken);
         }
 
         /// <summary>
@@ -4297,10 +4297,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<JsonElement>> MigrationsWithResponseAsync(string? state = null, string? source = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("state", state);
-            query.Add("source", source);
-            return SendAsync("migration", query, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("state", state);
+            queryParameters.Add("source", source);
+            return SendAsync("migration", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
         /// <summary>
@@ -4331,10 +4331,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<JsonElement>> MigrationRunsWithResponseAsync(string? limit = null, string? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("migration/runs", query, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("migration/runs", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
         /// <summary>
@@ -4363,8 +4363,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<JsonElement>> MigrationRunWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("migration/runs/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("migration/runs/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
         /// <summary>
@@ -4391,8 +4391,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<JsonElement>> MigrationStatusWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("migration/status", query, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("migration/status", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
         /// <summary>
@@ -4421,9 +4421,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NavigationBreadcrumb>> NavigationBreadcrumbWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("nodeId", nodeId);
-            return SendAsync("navigation/breadcrumb", query, ifNoneMatch, ExponentialJsonContext.Default.NavigationBreadcrumb, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            return SendAsync("navigation/breadcrumb", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NavigationBreadcrumb, cancellationToken);
         }
 
         /// <summary>
@@ -4460,13 +4460,13 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NavigationMenu>> NavigationMenuWithResponseAsync(long? rootNodeId = null, NavigationMenuKind? kind = null, string? classes = null, int? depth = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("rootNodeId", rootNodeId);
-            query.Add("kind", kind.ToQueryValue());
-            query.Add("classes", classes);
-            query.Add("depth", depth);
-            query.Add("limit", limit);
-            return SendAsync("navigation/menu", query, ifNoneMatch, ExponentialJsonContext.Default.NavigationMenu, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("rootNodeId", rootNodeId);
+            queryParameters.Add("kind", kind.ToQueryValue());
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("depth", depth);
+            queryParameters.Add("limit", limit);
+            return SendAsync("navigation/menu", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NavigationMenu, cancellationToken);
         }
 
         /// <summary>
@@ -4507,15 +4507,15 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsPage>> NotificationsListWithResponseAsync(string? type = null, string? source = null, NotificationsListState? state = null, string? from = null, string? to = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("type", type);
-            query.Add("source", source);
-            query.Add("state", state.ToQueryValue());
-            query.Add("from", from);
-            query.Add("to", to);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("notifications/notifications", query, ifNoneMatch, ExponentialJsonContext.Default.NotificationsPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("type", type);
+            queryParameters.Add("source", source);
+            queryParameters.Add("state", state.ToQueryValue());
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("notifications/notifications", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NotificationsPage, cancellationToken);
         }
 
         /// <summary>
@@ -4544,8 +4544,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsNotification>> NotificationsGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/notifications/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.NotificationsNotification, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/notifications/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NotificationsNotification, cancellationToken);
         }
 
         /// <summary>
@@ -4573,8 +4573,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsChanged>> NotificationsDismissWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/notifications/" + PathSegment(id), query, null, ExponentialJsonContext.Default.NotificationsChanged, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/notifications/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.NotificationsChanged, cancellationToken);
         }
 
         /// <summary>
@@ -4602,8 +4602,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsNotification>> NotificationsMarkReadWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/notifications/" + PathSegment(id) + "/read", query, null, ExponentialJsonContext.Default.NotificationsNotification, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/notifications/" + PathSegment(id) + "/read", queryParameters, null, ExponentialJsonContext.Default.NotificationsNotification, cancellationToken);
         }
 
         /// <summary>
@@ -4630,8 +4630,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsPreferences>> NotificationsPreferencesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/preferences", query, ifNoneMatch, ExponentialJsonContext.Default.NotificationsPreferences, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/preferences", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NotificationsPreferences, cancellationToken);
         }
 
         /// <summary>
@@ -4657,8 +4657,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsTypePreference>> NotificationsPreferencesSetWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/preferences", query, null, ExponentialJsonContext.Default.NotificationsTypePreference, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/preferences", queryParameters, null, ExponentialJsonContext.Default.NotificationsTypePreference, cancellationToken);
         }
 
         /// <summary>
@@ -4684,8 +4684,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsChanged>> NotificationsMarkAllReadWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/read-all", query, null, ExponentialJsonContext.Default.NotificationsChanged, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/read-all", queryParameters, null, ExponentialJsonContext.Default.NotificationsChanged, cancellationToken);
         }
 
         /// <summary>
@@ -4712,8 +4712,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsTypes>> NotificationsTypesWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/types", query, ifNoneMatch, ExponentialJsonContext.Default.NotificationsTypes, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/types", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NotificationsTypes, cancellationToken);
         }
 
         /// <summary>
@@ -4740,8 +4740,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<NotificationsCount>> NotificationsUnreadCountWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("notifications/unread-count", query, ifNoneMatch, ExponentialJsonContext.Default.NotificationsCount, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("notifications/unread-count", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.NotificationsCount, cancellationToken);
         }
 
         /// <summary>
@@ -4774,10 +4774,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsRelations>> ObjectsRelationsWithResponseAsync(long objectId, ObjectsRelationsDirection? direction = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("direction", direction.ToQueryValue());
-            query.Add("limit", limit);
-            return SendAsync("objects/relations/" + PathSegment(objectId), query, ifNoneMatch, ExponentialJsonContext.Default.ObjectsRelations, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("direction", direction.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            return SendAsync("objects/relations/" + PathSegment(objectId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ObjectsRelations, cancellationToken);
         }
 
         /// <summary>
@@ -4807,8 +4807,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsDraftRelations>> ObjectsRelationsAddWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/relations/" + PathSegment(objectId) + "/drafts/" + PathSegment(version) + "/add", query, null, ExponentialJsonContext.Default.ObjectsDraftRelations, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/relations/" + PathSegment(objectId) + "/drafts/" + PathSegment(version) + "/add", queryParameters, null, ExponentialJsonContext.Default.ObjectsDraftRelations, cancellationToken);
         }
 
         /// <summary>
@@ -4838,8 +4838,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsDraftRelations>> ObjectsRelationsRemoveWithResponseAsync(long objectId, int version, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/relations/" + PathSegment(objectId) + "/drafts/" + PathSegment(version) + "/remove", query, null, ExponentialJsonContext.Default.ObjectsDraftRelations, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/relations/" + PathSegment(objectId) + "/drafts/" + PathSegment(version) + "/remove", queryParameters, null, ExponentialJsonContext.Default.ObjectsDraftRelations, cancellationToken);
         }
 
         /// <summary>
@@ -4866,8 +4866,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsSections>> ObjectsSectionsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/sections", query, ifNoneMatch, ExponentialJsonContext.Default.ObjectsSections, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/sections", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ObjectsSections, cancellationToken);
         }
 
         /// <summary>
@@ -4895,8 +4895,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsSectionAssigned>> ObjectsSectionsAssignWithResponseAsync(long sectionId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/sections/" + PathSegment(sectionId) + "/assign", query, null, ExponentialJsonContext.Default.ObjectsSectionAssigned, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/sections/" + PathSegment(sectionId) + "/assign", queryParameters, null, ExponentialJsonContext.Default.ObjectsSectionAssigned, cancellationToken);
         }
 
         /// <summary>
@@ -4925,8 +4925,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsStates>> ObjectsStatesWithResponseAsync(long objectId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/states/" + PathSegment(objectId), query, ifNoneMatch, ExponentialJsonContext.Default.ObjectsStates, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/states/" + PathSegment(objectId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ObjectsStates, cancellationToken);
         }
 
         /// <summary>
@@ -4954,8 +4954,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsStatesSet>> ObjectsStatesSetWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/states/" + PathSegment(objectId), query, null, ExponentialJsonContext.Default.ObjectsStatesSet, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/states/" + PathSegment(objectId), queryParameters, null, ExponentialJsonContext.Default.ObjectsStatesSet, cancellationToken);
         }
 
         /// <summary>
@@ -4988,11 +4988,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsTrash>> ObjectsTrashWithResponseAsync(string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("objects/trash", query, ifNoneMatch, ExponentialJsonContext.Default.ObjectsTrash, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("objects/trash", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ObjectsTrash, cancellationToken);
         }
 
         /// <summary>
@@ -5018,8 +5018,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsPurged>> ObjectsTrashPurgeWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/trash/purge", query, null, ExponentialJsonContext.Default.ObjectsPurged, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/trash/purge", queryParameters, null, ExponentialJsonContext.Default.ObjectsPurged, cancellationToken);
         }
 
         /// <summary>
@@ -5047,8 +5047,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ObjectsRestored>> ObjectsTrashRestoreWithResponseAsync(long objectId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("objects/trash/" + PathSegment(objectId) + "/restore", query, null, ExponentialJsonContext.Default.ObjectsRestored, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("objects/trash/" + PathSegment(objectId) + "/restore", queryParameters, null, ExponentialJsonContext.Default.ObjectsRestored, cancellationToken);
         }
 
         /// <summary>
@@ -5072,8 +5072,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<JsonElement>> GetOpenApiDocumentWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("openapi.json", query, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("openapi.json", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
         /// <summary>
@@ -5102,9 +5102,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<OperationsList>> OperationsListWithResponseAsync(string? set = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("set", set);
-            return SendAsync("operations", query, ifNoneMatch, ExponentialJsonContext.Default.OperationsList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("set", set);
+            return SendAsync("operations", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.OperationsList, cancellationToken);
         }
 
         /// <summary>
@@ -5133,8 +5133,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<OperationsDetail>> OperationsGetWithResponseAsync(string id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("operations/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.OperationsDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("operations/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.OperationsDetail, cancellationToken);
         }
 
         /// <summary>
@@ -5169,12 +5169,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<Content>> ResolvePathWithResponseAsync(string? urlAlias = null, string? path = null, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("urlAlias", urlAlias);
-            query.Add("path", path);
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            return SendAsync("resolve", query, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("urlAlias", urlAlias);
+            queryParameters.Add("path", path);
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            return SendAsync("resolve", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
         /// <summary>
@@ -5201,8 +5201,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<RolesList>> RolesListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("roles", query, ifNoneMatch, ExponentialJsonContext.Default.RolesList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("roles", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.RolesList, cancellationToken);
         }
 
         /// <summary>
@@ -5231,8 +5231,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<RolesDetail>> RolesGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("roles/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.RolesDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("roles/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.RolesDetail, cancellationToken);
         }
 
         /// <summary>
@@ -5267,11 +5267,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<RolesAssignments>> RolesAssignmentsWithResponseAsync(int id, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("roles/" + PathSegment(id) + "/assignments", query, ifNoneMatch, ExponentialJsonContext.Default.RolesAssignments, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("roles/" + PathSegment(id) + "/assignments", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.RolesAssignments, cancellationToken);
         }
 
         /// <summary>
@@ -5311,16 +5311,16 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContentPage>> SearchWithResponseAsync(string q, string? classes = null, long? parentLocationId = null, string? lang = null, string? imageAliases = null, int? limit = null, int? offset = null, string? cursor = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("class", classes);
-            query.Add("parentLocationId", parentLocationId);
-            query.Add("lang", lang ?? Options.Language);
-            query.Add("imageAliases", imageAliases ?? Options.ImageAliases);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            query.Add("cursor", cursor);
-            return SendAsync("search", query, ifNoneMatch, ExponentialJsonContext.Default.ContentPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("class", classes);
+            queryParameters.Add("parentLocationId", parentLocationId);
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("cursor", cursor);
+            return SendAsync("search", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContentPage, cancellationToken);
         }
 
         /// <summary>
@@ -5349,9 +5349,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchPage>> SearchPageWithResponseAsync(string? path = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("path", path);
-            return SendAsync("search/page", query, ifNoneMatch, ExponentialJsonContext.Default.SearchPage, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
+            return SendAsync("search/page", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchPage, cancellationToken);
         }
 
         /// <summary>
@@ -5400,19 +5400,19 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchResults>> SearchQueryWithResponseAsync(string? q = null, string? classes = null, string? subtree = null, string? sections = null, string? publishedAfter = null, string? publishedBefore = null, string? language = null, SearchQuerySort? sort = null, string? facets = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("classes", classes);
-            query.Add("subtree", subtree);
-            query.Add("sections", sections);
-            query.Add("publishedAfter", publishedAfter);
-            query.Add("publishedBefore", publishedBefore);
-            query.Add("language", language);
-            query.Add("sort", sort.ToQueryValue());
-            query.Add("facets", facets);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("search/query", query, ifNoneMatch, ExponentialJsonContext.Default.SearchResults, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("sections", sections);
+            queryParameters.Add("publishedAfter", publishedAfter);
+            queryParameters.Add("publishedBefore", publishedBefore);
+            queryParameters.Add("language", language);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("facets", facets);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("search/query", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchResults, cancellationToken);
         }
 
         /// <summary>
@@ -5439,8 +5439,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSavedList>> SearchSavedListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("search/saved", query, ifNoneMatch, ExponentialJsonContext.Default.SearchSavedList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("search/saved", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchSavedList, cancellationToken);
         }
 
         /// <summary>
@@ -5466,8 +5466,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSaved>> SearchSavedCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("search/saved", query, null, ExponentialJsonContext.Default.SearchSaved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("search/saved", queryParameters, null, ExponentialJsonContext.Default.SearchSaved, cancellationToken);
         }
 
         /// <summary>
@@ -5495,8 +5495,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSavedRemoved>> SearchSavedDeleteWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("search/saved/" + PathSegment(id), query, null, ExponentialJsonContext.Default.SearchSavedRemoved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("search/saved/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.SearchSavedRemoved, cancellationToken);
         }
 
         /// <summary>
@@ -5525,8 +5525,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSavedAlert>> SearchSavedAlertGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("search/saved/" + PathSegment(id) + "/alert", query, ifNoneMatch, ExponentialJsonContext.Default.SearchSavedAlert, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("search/saved/" + PathSegment(id) + "/alert", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchSavedAlert, cancellationToken);
         }
 
         /// <summary>
@@ -5554,8 +5554,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSavedAlert>> SearchSavedAlertSetWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("search/saved/" + PathSegment(id) + "/alert", query, null, ExponentialJsonContext.Default.SearchSavedAlert, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("search/saved/" + PathSegment(id) + "/alert", queryParameters, null, ExponentialJsonContext.Default.SearchSavedAlert, cancellationToken);
         }
 
         /// <summary>
@@ -5588,10 +5588,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchResults>> SearchSavedRunWithResponseAsync(int id, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("search/saved/" + PathSegment(id) + "/run", query, ifNoneMatch, ExponentialJsonContext.Default.SearchResults, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("search/saved/" + PathSegment(id) + "/run", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchResults, cancellationToken);
         }
 
         /// <summary>
@@ -5626,12 +5626,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSimilar>> SearchSimilarWithResponseAsync(long nodeId, string? classes = null, bool? sameClass = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("nodeId", nodeId);
-            query.Add("classes", classes);
-            query.Add("sameClass", sameClass);
-            query.Add("limit", limit);
-            return SendAsync("search/similar", query, ifNoneMatch, ExponentialJsonContext.Default.SearchSimilar, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("sameClass", sameClass);
+            queryParameters.Add("limit", limit);
+            return SendAsync("search/similar", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchSimilar, cancellationToken);
         }
 
         /// <summary>
@@ -5660,9 +5660,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSpelling>> SearchSpellWithResponseAsync(string q, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            return SendAsync("search/spell", query, ifNoneMatch, ExponentialJsonContext.Default.SearchSpelling, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            return SendAsync("search/spell", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchSpelling, cancellationToken);
         }
 
         /// <summary>
@@ -5693,10 +5693,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchSuggestions>> SearchSuggestWithResponseAsync(string q, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("limit", limit);
-            return SendAsync("search/suggest", query, ifNoneMatch, ExponentialJsonContext.Default.SearchSuggestions, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            return SendAsync("search/suggest", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchSuggestions, cancellationToken);
         }
 
         /// <summary>
@@ -5729,11 +5729,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SearchTopPhrases>> SearchTopWithResponseAsync(int? limit = null, int? offset = null, bool? zeroHits = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            query.Add("zeroHits", zeroHits);
-            return SendAsync("search/top", query, ifNoneMatch, ExponentialJsonContext.Default.SearchTopPhrases, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("zeroHits", zeroHits);
+            return SendAsync("search/top", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SearchTopPhrases, cancellationToken);
         }
 
         /// <summary>
@@ -5762,8 +5762,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SeoAlternates>> SeoAlternatesWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("seo/alternates/" + PathSegment(nodeId), query, ifNoneMatch, ExponentialJsonContext.Default.SeoAlternates, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("seo/alternates/" + PathSegment(nodeId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SeoAlternates, cancellationToken);
         }
 
         /// <summary>
@@ -5794,10 +5794,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SeoRedirects>> SeoRedirectsWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("seo/redirects", query, ifNoneMatch, ExponentialJsonContext.Default.SeoRedirects, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("seo/redirects", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SeoRedirects, cancellationToken);
         }
 
         /// <summary>
@@ -5828,10 +5828,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SeoResolution>> SeoResolveWithResponseAsync(string path, string? query = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("path", path);
-            query.Add("query", query);
-            return SendAsync("seo/resolve", query, ifNoneMatch, ExponentialJsonContext.Default.SeoResolution, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
+            queryParameters.Add("query", query);
+            return SendAsync("seo/resolve", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SeoResolution, cancellationToken);
         }
 
         /// <summary>
@@ -5866,12 +5866,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SeoSitemap>> SeoSitemapWithResponseAsync(int? subtree = null, string? classes = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("subtree", subtree);
-            query.Add("classes", classes);
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("seo/sitemap", query, ifNoneMatch, ExponentialJsonContext.Default.SeoSitemap, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("seo/sitemap", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SeoSitemap, cancellationToken);
         }
 
         /// <summary>
@@ -5898,8 +5898,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SitesSites>> SitesListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("sites/sites", query, ifNoneMatch, ExponentialJsonContext.Default.SitesSites, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("sites/sites", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SitesSites, cancellationToken);
         }
 
         /// <summary>
@@ -5928,8 +5928,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SitesSite>> SitesSiteWithResponseAsync(string name, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("sites/sites/" + PathSegment(name), query, ifNoneMatch, ExponentialJsonContext.Default.SitesSite, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("sites/sites/" + PathSegment(name), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SitesSite, cancellationToken);
         }
 
         /// <summary>
@@ -5958,8 +5958,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<SitesConfig>> SitesConfigWithResponseAsync(string name, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("sites/sites/" + PathSegment(name) + "/config", query, ifNoneMatch, ExponentialJsonContext.Default.SitesConfig, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("sites/sites/" + PathSegment(name) + "/config", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.SitesConfig, cancellationToken);
         }
 
         /// <summary>
@@ -5992,10 +5992,10 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesNode>> UrlaliasesNodeWithResponseAsync(long nodeId, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId), query, ifNoneMatch, ExponentialJsonContext.Default.UrlaliasesNode, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.UrlaliasesNode, cancellationToken);
         }
 
         /// <summary>
@@ -6023,8 +6023,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesAdded>> UrlaliasesNodeAddWithResponseAsync(long nodeId, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId) + "/aliases", query, null, ExponentialJsonContext.Default.UrlaliasesAdded, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId) + "/aliases", queryParameters, null, ExponentialJsonContext.Default.UrlaliasesAdded, cancellationToken);
         }
 
         /// <summary>
@@ -6054,8 +6054,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesRemoved>> UrlaliasesNodeRemoveWithResponseAsync(long nodeId, string key, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId) + "/aliases/" + PathSegment(key), query, null, ExponentialJsonContext.Default.UrlaliasesRemoved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("urlaliases/nodes/" + PathSegment(nodeId) + "/aliases/" + PathSegment(key), queryParameters, null, ExponentialJsonContext.Default.UrlaliasesRemoved, cancellationToken);
         }
 
         /// <summary>
@@ -6090,12 +6090,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesWildcards>> UrlaliasesWildcardsWithResponseAsync(string? q = null, UrlaliasesWildcardsKind? kind = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("q", q);
-            query.Add("kind", kind.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("urlaliases/wildcards", query, ifNoneMatch, ExponentialJsonContext.Default.UrlaliasesWildcards, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("kind", kind.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("urlaliases/wildcards", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.UrlaliasesWildcards, cancellationToken);
         }
 
         /// <summary>
@@ -6121,8 +6121,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesWildcard>> UrlaliasesWildcardsAddWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("urlaliases/wildcards", query, null, ExponentialJsonContext.Default.UrlaliasesWildcard, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("urlaliases/wildcards", queryParameters, null, ExponentialJsonContext.Default.UrlaliasesWildcard, cancellationToken);
         }
 
         /// <summary>
@@ -6150,8 +6150,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UrlaliasesRemoved>> UrlaliasesWildcardsRemoveWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("urlaliases/wildcards/" + PathSegment(id), query, null, ExponentialJsonContext.Default.UrlaliasesRemoved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("urlaliases/wildcards/" + PathSegment(id), queryParameters, null, ExponentialJsonContext.Default.UrlaliasesRemoved, cancellationToken);
         }
 
         /// <summary>
@@ -6194,16 +6194,16 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UsersList>> UsersListWithResponseAsync(UsersListFilter? filter = null, int? days = null, long? groupNodeId = null, string? q = null, UsersListSort? sort = null, UsersListOrder? order = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("filter", filter.ToQueryValue());
-            query.Add("days", days);
-            query.Add("groupNodeId", groupNodeId);
-            query.Add("q", q);
-            query.Add("sort", sort.ToQueryValue());
-            query.Add("order", order.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("users", query, ifNoneMatch, ExponentialJsonContext.Default.UsersList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("filter", filter.ToQueryValue());
+            queryParameters.Add("days", days);
+            queryParameters.Add("groupNodeId", groupNodeId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("users", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.UsersList, cancellationToken);
         }
 
         /// <summary>
@@ -6230,8 +6230,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UsersGroups>> UsersGroupsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("users/groups", query, ifNoneMatch, ExponentialJsonContext.Default.UsersGroups, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("users/groups", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.UsersGroups, cancellationToken);
         }
 
         /// <summary>
@@ -6260,8 +6260,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<UsersUser>> UsersGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("users/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.UsersUser, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("users/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.UsersUser, cancellationToken);
         }
 
         /// <summary>
@@ -6285,8 +6285,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ContractVersion>> GetVersionWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("version", query, ifNoneMatch, ExponentialJsonContext.Default.ContractVersion, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("version", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ContractVersion, cancellationToken);
         }
 
         /// <summary>
@@ -6321,12 +6321,12 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<ViewResolution>> ViewResolveWithResponseAsync(string? path = null, long? nodeId = null, string? viewMode = null, string? query = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("path", path);
-            query.Add("nodeId", nodeId);
-            query.Add("viewMode", viewMode);
-            query.Add("query", query);
-            return SendAsync("view/resolve", query, ifNoneMatch, ExponentialJsonContext.Default.ViewResolution, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("viewMode", viewMode);
+            queryParameters.Add("query", query);
+            return SendAsync("view/resolve", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.ViewResolution, cancellationToken);
         }
 
         /// <summary>
@@ -6359,11 +6359,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksDeliveries>> WebhooksDeliveriesWithResponseAsync(string? endpoint = null, WebhooksDeliveriesResult? result = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("endpoint", endpoint);
-            query.Add("result", result.ToQueryValue());
-            query.Add("limit", limit);
-            return SendAsync("webhooks/deliveries", query, ifNoneMatch, ExponentialJsonContext.Default.WebhooksDeliveries, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("endpoint", endpoint);
+            queryParameters.Add("result", result.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            return SendAsync("webhooks/deliveries", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WebhooksDeliveries, cancellationToken);
         }
 
         /// <summary>
@@ -6389,8 +6389,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksReplay>> WebhooksReplayWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/deliveries/replay", query, null, ExponentialJsonContext.Default.WebhooksReplay, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/deliveries/replay", queryParameters, null, ExponentialJsonContext.Default.WebhooksReplay, cancellationToken);
         }
 
         /// <summary>
@@ -6417,8 +6417,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksEndpoints>> WebhooksListWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints", query, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEndpoints, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEndpoints, cancellationToken);
         }
 
         /// <summary>
@@ -6444,8 +6444,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksSaved>> WebhooksCreateWithResponseAsync(CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints", query, null, ExponentialJsonContext.Default.WebhooksSaved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints", queryParameters, null, ExponentialJsonContext.Default.WebhooksSaved, cancellationToken);
         }
 
         /// <summary>
@@ -6474,8 +6474,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksEndpoint>> WebhooksGetWithResponseAsync(string name, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints/" + PathSegment(name), query, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEndpoint, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints/" + PathSegment(name), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEndpoint, cancellationToken);
         }
 
         /// <summary>
@@ -6503,8 +6503,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksSaved>> WebhooksUpdateWithResponseAsync(string name, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints/" + PathSegment(name), query, null, ExponentialJsonContext.Default.WebhooksSaved, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints/" + PathSegment(name), queryParameters, null, ExponentialJsonContext.Default.WebhooksSaved, cancellationToken);
         }
 
         /// <summary>
@@ -6532,8 +6532,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksDeleted>> WebhooksDeleteWithResponseAsync(string name, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints/" + PathSegment(name), query, null, ExponentialJsonContext.Default.WebhooksDeleted, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints/" + PathSegment(name), queryParameters, null, ExponentialJsonContext.Default.WebhooksDeleted, cancellationToken);
         }
 
         /// <summary>
@@ -6561,8 +6561,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksSecret>> WebhooksSecretRotateWithResponseAsync(string name, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints/" + PathSegment(name) + "/secret", query, null, ExponentialJsonContext.Default.WebhooksSecret, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints/" + PathSegment(name) + "/secret", queryParameters, null, ExponentialJsonContext.Default.WebhooksSecret, cancellationToken);
         }
 
         /// <summary>
@@ -6590,8 +6590,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksTestResult>> WebhooksTestWithResponseAsync(string name, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/endpoints/" + PathSegment(name) + "/test", query, null, ExponentialJsonContext.Default.WebhooksTestResult, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/endpoints/" + PathSegment(name) + "/test", queryParameters, null, ExponentialJsonContext.Default.WebhooksTestResult, cancellationToken);
         }
 
         /// <summary>
@@ -6618,8 +6618,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WebhooksEventKinds>> WebhooksEventKindsWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("webhooks/event-kinds", query, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEventKinds, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("webhooks/event-kinds", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WebhooksEventKinds, cancellationToken);
         }
 
         /// <summary>
@@ -6648,9 +6648,9 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsList>> WorkflowsListWithResponseAsync(long? groupId = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("groupId", groupId);
-            return SendAsync("workflows/definitions", query, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsList, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
+            return SendAsync("workflows/definitions", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsList, cancellationToken);
         }
 
         /// <summary>
@@ -6679,8 +6679,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsDetail>> WorkflowsGetWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("workflows/definitions/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsDetail, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("workflows/definitions/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsDetail, cancellationToken);
         }
 
         /// <summary>
@@ -6713,11 +6713,11 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsProcesses>> WorkflowsProcessesWithResponseAsync(WorkflowsProcessesStatus? status = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            query.Add("status", status.ToQueryValue());
-            query.Add("limit", limit);
-            query.Add("offset", offset);
-            return SendAsync("workflows/processes", query, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsProcesses, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            return SendAsync("workflows/processes", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsProcesses, cancellationToken);
         }
 
         /// <summary>
@@ -6746,8 +6746,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsProcess>> WorkflowsProcessWithResponseAsync(int id, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("workflows/processes/" + PathSegment(id), query, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsProcess, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("workflows/processes/" + PathSegment(id), queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsProcess, cancellationToken);
         }
 
         /// <summary>
@@ -6775,8 +6775,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsCancelled>> WorkflowsProcessesCancelWithResponseAsync(int id, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("workflows/processes/" + PathSegment(id) + "/cancel", query, null, ExponentialJsonContext.Default.WorkflowsCancelled, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("workflows/processes/" + PathSegment(id) + "/cancel", queryParameters, null, ExponentialJsonContext.Default.WorkflowsCancelled, cancellationToken);
         }
 
         /// <summary>
@@ -6803,8 +6803,8 @@ namespace ExponentialCMS.Client
         /// <exception cref="ExponentialApiException">The server answered with an error (an RFC 9457 problem); the subclass names the kind (<see cref="ExponentialNotFoundException"/> ...).</exception>
         public Task<ExponentialResponse<WorkflowsTriggers>> WorkflowsTriggersWithResponseAsync(string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
-            var query = new QueryBuilder();
-            return SendAsync("workflows/triggers", query, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsTriggers, cancellationToken);
+            var queryParameters = new QueryBuilder();
+            return SendAsync("workflows/triggers", queryParameters, ifNoneMatch, ExponentialJsonContext.Default.WorkflowsTriggers, cancellationToken);
         }
 
     }
