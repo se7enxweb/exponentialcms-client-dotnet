@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.3
+
+- Fixed: The write operations of 0.0.2 (POST, PUT, PATCH, DELETE) were sent as GET without their request body:
+  `SendAsync` always used GET and `scripts/generate.py` passed no body, so `BookmarksAddAsync` and every other write
+  operation of the extended contract could not work. The generated methods now send their HTTP method and take the
+  request body as a typed argument (`BookmarksAddAsync(new BookmarksAddRequest { NodeId = 59 })`), serialized with
+  `ExponentialJsonContext` as `application/json`. A request body that is not a component of the contract becomes a
+  class `<Operation>Request`.
+- Added: `ResolveAsync(urlAlias)` sends the alias as `urlAlias` and as the deprecated `path`, so it reads the same
+  content from kernels before the 6.0.15 contract and current ones.
+- Added: Tests of a POST with its JSON body and of `ResolveAsync`.
+
 ## 0.0.2
 
 - Updated: The client is generated from the kernel's extended contract `share/api/exponential-extended.openapi.json`
