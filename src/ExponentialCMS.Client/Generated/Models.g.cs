@@ -12539,6 +12539,1278 @@ namespace ExponentialCMS.Client
         public DateTimeOffset Modified { get; set; }
     }
 
+    /// <summary>
+    /// The AccountApiKeysCreateRequest value of the contract.
+    /// </summary>
+    public partial class AccountApiKeysCreateRequest
+    {
+        /// <summary>
+        /// The name value of the answer.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The scopes value of the answer.
+        /// </summary>
+        [JsonPropertyName("scopes")]
+        public List<string> Scopes { get; set; } = new List<string>();
+
+        /// <summary>
+        /// One of expiryDays; 0: never expires, where offered.
+        /// </summary>
+        [JsonPropertyName("days")]
+        public long Days { get; set; }
+
+        /// <summary>
+        /// The siteAccesses value of the answer.
+        /// </summary>
+        [JsonPropertyName("siteAccesses")]
+        public List<string>? SiteAccesses { get; set; }
+    }
+
+    /// <summary>
+    /// The AccountAvatarSetRequest value of the contract.
+    /// </summary>
+    public partial class AccountAvatarSetRequest
+    {
+        /// <summary>
+        /// The file name.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The file, base64; at most [AccountApiSettings] AvatarMaxBytes.
+        /// </summary>
+        [JsonPropertyName("data")]
+        public string Data { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The alternativeText value of the answer.
+        /// </summary>
+        [JsonPropertyName("alternativeText")]
+        public string? AlternativeText { get; set; }
+    }
+
+    /// <summary>
+    /// The AccountEmailChangeRequest value of the contract.
+    /// </summary>
+    public partial class AccountEmailChangeRequest
+    {
+        /// <summary>
+        /// The currentPassword value of the answer.
+        /// </summary>
+        [JsonPropertyName("currentPassword")]
+        public string CurrentPassword { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The newEmail value of the answer.
+        /// </summary>
+        [JsonPropertyName("newEmail")]
+        public string NewEmail { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The AccountGdprDeletionRequestRequest value of the contract.
+    /// </summary>
+    public partial class AccountGdprDeletionRequestRequest
+    {
+        /// <summary>
+        /// The currentPassword value of the answer.
+        /// </summary>
+        [JsonPropertyName("currentPassword")]
+        public string CurrentPassword { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The login of the account, typed again.
+        /// </summary>
+        [JsonPropertyName("confirmLogin")]
+        public string ConfirmLogin { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The AccountPasswordChangeRequest value of the contract.
+    /// </summary>
+    public partial class AccountPasswordChangeRequest
+    {
+        /// <summary>
+        /// The currentPassword value of the answer.
+        /// </summary>
+        [JsonPropertyName("currentPassword")]
+        public string CurrentPassword { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The newPassword value of the answer.
+        /// </summary>
+        [JsonPropertyName("newPassword")]
+        public string NewPassword { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The AccountPreferencesSetRequest value of the contract.
+    /// </summary>
+    public partial class AccountPreferencesSetRequest
+    {
+        /// <summary>
+        /// The name value of the answer.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The value value of the answer.
+        /// </summary>
+        [JsonPropertyName("value")]
+        public string Value { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The AccountProfileUpdateRequest value of the contract.
+    /// </summary>
+    public partial class AccountProfileUpdateRequest
+    {
+        /// <summary>
+        /// The fields value of the answer.
+        /// </summary>
+        [JsonPropertyName("fields")]
+        public List<AccountProfileUpdateRequestFieldsItem> Fields { get; set; } = new List<AccountProfileUpdateRequestFieldsItem>();
+    }
+
+    /// <summary>
+    /// The AccountProfileUpdateRequestFieldsItem value of the contract.
+    /// </summary>
+    public partial class AccountProfileUpdateRequestFieldsItem
+    {
+        /// <summary>
+        /// The identifier value of the answer.
+        /// </summary>
+        [JsonPropertyName("identifier")]
+        public string Identifier { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The value value of the answer.
+        /// </summary>
+        [JsonPropertyName("value")]
+        public string Value { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The BookmarksAddRequest value of the contract.
+    /// </summary>
+    public partial class BookmarksAddRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// The folderId value of the answer.
+        /// </summary>
+        [JsonPropertyName("folderId")]
+        public long? FolderId { get; set; }
+    }
+
+    /// <summary>
+    /// The BulkContentJobsStartRequest value of the contract.
+    /// </summary>
+    public partial class BulkContentJobsStartRequest
+    {
+        /// <summary>
+        /// A type of bulkContentJobTypes.
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string Type { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The parameters of the type (bulkContentJobTypes).
+        /// </summary>
+        [JsonPropertyName("params")]
+        public Dictionary<string, JsonElement> Params { get; set; } = new Dictionary<string, JsonElement>();
+
+        /// <summary>
+        /// The dryRun value of the answer.
+        /// </summary>
+        [JsonPropertyName("dryRun")]
+        public bool? DryRun { get; set; }
+    }
+
+    /// <summary>
+    /// The CachePurgeRequest value of the contract.
+    /// </summary>
+    public partial class CachePurgeRequest
+    {
+        /// <summary>
+        /// The tags value of the answer.
+        /// </summary>
+        [JsonPropertyName("tags")]
+        public List<string>? Tags { get; set; }
+
+        /// <summary>
+        /// The all value of the answer.
+        /// </summary>
+        [JsonPropertyName("all")]
+        public bool? All { get; set; }
+
+        /// <summary>
+        /// The dryRun value of the answer.
+        /// </summary>
+        [JsonPropertyName("dryRun")]
+        public bool? DryRun { get; set; }
+    }
+
+    /// <summary>
+    /// The CollaborationGroupsCreateRequest value of the contract.
+    /// </summary>
+    public partial class CollaborationGroupsCreateRequest
+    {
+        /// <summary>
+        /// The title value of the answer.
+        /// </summary>
+        [JsonPropertyName("title")]
+        public string Title { get; set; } = string.Empty;
+
+        /// <summary>
+        /// 0: at the top.
+        /// </summary>
+        [JsonPropertyName("parentId")]
+        public long? ParentId { get; set; }
+    }
+
+    /// <summary>
+    /// The CollaborationGroupsRenameRequest value of the contract.
+    /// </summary>
+    public partial class CollaborationGroupsRenameRequest
+    {
+        /// <summary>
+        /// The title value of the answer.
+        /// </summary>
+        [JsonPropertyName("title")]
+        public string Title { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The CollaborationItemsMoveRequest value of the contract.
+    /// </summary>
+    public partial class CollaborationItemsMoveRequest
+    {
+        /// <summary>
+        /// The groupId value of the answer.
+        /// </summary>
+        [JsonPropertyName("groupId")]
+        public long GroupId { get; set; }
+    }
+
+    /// <summary>
+    /// The CollaborationMessagesAddRequest value of the contract.
+    /// </summary>
+    public partial class CollaborationMessagesAddRequest
+    {
+        /// <summary>
+        /// The text value of the answer.
+        /// </summary>
+        [JsonPropertyName("text")]
+        public string Text { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The CommerceBasketAddRequest value of the contract.
+    /// </summary>
+    public partial class CommerceBasketAddRequest
+    {
+        /// <summary>
+        /// The product's node.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// The quantity value of the answer.
+        /// </summary>
+        [JsonPropertyName("quantity")]
+        public long? Quantity { get; set; }
+
+        /// <summary>
+        /// Option attribute id =&gt; choice id (ezoption, ezmultioption: choice ids by group).
+        /// </summary>
+        [JsonPropertyName("options")]
+        public Dictionary<string, JsonElement>? Options { get; set; }
+    }
+
+    /// <summary>
+    /// The CommerceBasketUpdateRequest value of the contract.
+    /// </summary>
+    public partial class CommerceBasketUpdateRequest
+    {
+        /// <summary>
+        /// The quantity value of the answer.
+        /// </summary>
+        [JsonPropertyName("quantity")]
+        public long? Quantity { get; set; }
+
+        /// <summary>
+        /// Option attribute id =&gt; choice id (ezoption, ezmultioption: choice ids by group).
+        /// </summary>
+        [JsonPropertyName("options")]
+        public Dictionary<string, JsonElement>? Options { get; set; }
+    }
+
+    /// <summary>
+    /// The CommerceCheckoutStartRequest value of the contract.
+    /// </summary>
+    public partial class CommerceCheckoutStartRequest
+    {
+        /// <summary>
+        /// The firstName value of the answer.
+        /// </summary>
+        [JsonPropertyName("firstName")]
+        public string FirstName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The lastName value of the answer.
+        /// </summary>
+        [JsonPropertyName("lastName")]
+        public string LastName { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The email value of the answer.
+        /// </summary>
+        [JsonPropertyName("email")]
+        public string Email { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The street1 value of the answer.
+        /// </summary>
+        [JsonPropertyName("street1")]
+        public string? Street1 { get; set; }
+
+        /// <summary>
+        /// The street2 value of the answer.
+        /// </summary>
+        [JsonPropertyName("street2")]
+        public string? Street2 { get; set; }
+
+        /// <summary>
+        /// The zip value of the answer.
+        /// </summary>
+        [JsonPropertyName("zip")]
+        public string? Zip { get; set; }
+
+        /// <summary>
+        /// The city value of the answer.
+        /// </summary>
+        [JsonPropertyName("city")]
+        public string? City { get; set; }
+
+        /// <summary>
+        /// The state value of the answer.
+        /// </summary>
+        [JsonPropertyName("state")]
+        public string? State { get; set; }
+
+        /// <summary>
+        /// The country value of the answer.
+        /// </summary>
+        [JsonPropertyName("country")]
+        public string? Country { get; set; }
+
+        /// <summary>
+        /// The phone value of the answer.
+        /// </summary>
+        [JsonPropertyName("phone")]
+        public string? Phone { get; set; }
+
+        /// <summary>
+        /// The comment value of the answer.
+        /// </summary>
+        [JsonPropertyName("comment")]
+        public string? Comment { get; set; }
+    }
+
+    /// <summary>
+    /// The CommerceWishlistAddRequest value of the contract.
+    /// </summary>
+    public partial class CommerceWishlistAddRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// Option attribute id =&gt; choice id (ezoption, ezmultioption: choice ids by group).
+        /// </summary>
+        [JsonPropertyName("options")]
+        public Dictionary<string, JsonElement>? Options { get; set; }
+    }
+
+    /// <summary>
+    /// The CommunityCommentsAddRequest value of the contract.
+    /// </summary>
+    public partial class CommunityCommentsAddRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// Attribute identifier =&gt; text (the text fields of the class: subject, author, message ...).
+        /// </summary>
+        [JsonPropertyName("fields")]
+        public Dictionary<string, JsonElement> Fields { get; set; } = new Dictionary<string, JsonElement>();
+    }
+
+    /// <summary>
+    /// The CommunityCommentsModerateRequest value of the contract.
+    /// </summary>
+    public partial class CommunityCommentsModerateRequest
+    {
+        /// <summary>
+        /// The action value of the answer.
+        /// </summary>
+        [JsonPropertyName("action")]
+        public string Action { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The CommunityReviewsAddRequest value of the contract.
+    /// </summary>
+    public partial class CommunityReviewsAddRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// Attribute identifier =&gt; text (the text fields of the class: subject, author, message ...).
+        /// </summary>
+        [JsonPropertyName("fields")]
+        public Dictionary<string, JsonElement> Fields { get; set; } = new Dictionary<string, JsonElement>();
+    }
+
+    /// <summary>
+    /// The EditorialApprovalApproveRequest value of the contract.
+    /// </summary>
+    public partial class EditorialApprovalApproveRequest
+    {
+        /// <summary>
+        /// A comment kept as a message of the item.
+        /// </summary>
+        [JsonPropertyName("comment")]
+        public string? Comment { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialApprovalCommentRequest value of the contract.
+    /// </summary>
+    public partial class EditorialApprovalCommentRequest
+    {
+        /// <summary>
+        /// The text value of the answer.
+        /// </summary>
+        [JsonPropertyName("text")]
+        public string Text { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The EditorialApprovalRejectRequest value of the contract.
+    /// </summary>
+    public partial class EditorialApprovalRejectRequest
+    {
+        /// <summary>
+        /// A comment kept as a message of the item.
+        /// </summary>
+        [JsonPropertyName("comment")]
+        public string? Comment { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialContentCreateRequest value of the contract.
+    /// </summary>
+    public partial class EditorialContentCreateRequest
+    {
+        /// <summary>
+        /// The parentNodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("parentNodeId")]
+        public long ParentNodeId { get; set; }
+
+        /// <summary>
+        /// The classIdentifier value of the answer.
+        /// </summary>
+        [JsonPropertyName("classIdentifier")]
+        public string ClassIdentifier { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The fields value of the answer.
+        /// </summary>
+        [JsonPropertyName("fields")]
+        public List<EditorialField> Fields { get; set; } = new List<EditorialField>();
+
+        /// <summary>
+        /// The language value of the answer.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        /// <summary>
+        /// The remoteId value of the answer.
+        /// </summary>
+        [JsonPropertyName("remoteId")]
+        public string? RemoteId { get; set; }
+
+        /// <summary>
+        /// true: publish through content/publish.
+        /// </summary>
+        [JsonPropertyName("publish")]
+        public bool? Publish { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLocationRemoveRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLocationRemoveRequest
+    {
+        /// <summary>
+        /// The moveToTrash value of the answer.
+        /// </summary>
+        [JsonPropertyName("moveToTrash")]
+        public bool? MoveToTrash { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLocationMoveRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLocationMoveRequest
+    {
+        /// <summary>
+        /// The newParentNodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("newParentNodeId")]
+        public long NewParentNodeId { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialDraftsCreateRequest value of the contract.
+    /// </summary>
+    public partial class EditorialDraftsCreateRequest
+    {
+        /// <summary>
+        /// The fromVersion value of the answer.
+        /// </summary>
+        [JsonPropertyName("fromVersion")]
+        public long? FromVersion { get; set; }
+
+        /// <summary>
+        /// The language value of the answer.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLocationAddRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLocationAddRequest
+    {
+        /// <summary>
+        /// The parentNodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("parentNodeId")]
+        public long ParentNodeId { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLockAcquireRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLockAcquireRequest
+    {
+        /// <summary>
+        /// Default: the object's main language.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLockForceReleaseRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLockForceReleaseRequest
+    {
+        /// <summary>
+        /// Default: the object's main language.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialLockReleaseRequest value of the contract.
+    /// </summary>
+    public partial class EditorialLockReleaseRequest
+    {
+        /// <summary>
+        /// Default: the object's main language.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialTranslationAddRequest value of the contract.
+    /// </summary>
+    public partial class EditorialTranslationAddRequest
+    {
+        /// <summary>
+        /// The fields value of the answer.
+        /// </summary>
+        [JsonPropertyName("fields")]
+        public List<EditorialField>? Fields { get; set; }
+
+        /// <summary>
+        /// The publish value of the answer.
+        /// </summary>
+        [JsonPropertyName("publish")]
+        public bool? Publish { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialPreviewTokenRequest value of the contract.
+    /// </summary>
+    public partial class EditorialPreviewTokenRequest
+    {
+        /// <summary>
+        /// The language value of the answer.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        /// <summary>
+        /// Seconds (at most MaxPreviewTokenTtl).
+        /// </summary>
+        [JsonPropertyName("ttl")]
+        public long? Ttl { get; set; }
+    }
+
+    /// <summary>
+    /// The EditorialScheduleSetRequest value of the contract.
+    /// </summary>
+    public partial class EditorialScheduleSetRequest
+    {
+        /// <summary>
+        /// ISO 8601; null or missing: now (a future date the draft carries is set to now).
+        /// </summary>
+        [JsonPropertyName("publishAt")]
+        public DateTimeOffset? PublishAt { get; set; }
+
+        /// <summary>
+        /// ISO 8601; missing: left as it is; null: cleared.
+        /// </summary>
+        [JsonPropertyName("takeDownAt")]
+        public DateTimeOffset? TakeDownAt { get; set; }
+
+        /// <summary>
+        /// Publish the draft through content/publish: it waits for a future publish date.
+        /// </summary>
+        [JsonPropertyName("publish")]
+        public bool? Publish { get; set; }
+    }
+
+    /// <summary>
+    /// The ExportPdfRequest value of the contract.
+    /// </summary>
+    public partial class ExportPdfRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// The children too (one level), as a tree export of Setup &gt; PDF export.
+        /// </summary>
+        [JsonPropertyName("tree")]
+        public bool? Tree { get; set; }
+
+        /// <summary>
+        /// The classes of the children a tree takes (default: every class).
+        /// </summary>
+        [JsonPropertyName("classes")]
+        public List<string>? Classes { get; set; }
+
+        /// <summary>
+        /// A front page with this title (default: none).
+        /// </summary>
+        [JsonPropertyName("title")]
+        public string? Title { get; set; }
+
+        /// <summary>
+        /// The dryRun value of the answer.
+        /// </summary>
+        [JsonPropertyName("dryRun")]
+        public bool? DryRun { get; set; }
+    }
+
+    /// <summary>
+    /// The FormsSubmitRequest value of the contract.
+    /// </summary>
+    public partial class FormsSubmitRequest
+    {
+        /// <summary>
+        /// Field identifier =&gt; value (text, number, boolean, choice id), as the schema of forms.definition says.
+        /// </summary>
+        [JsonPropertyName("values")]
+        public Dictionary<string, JsonElement> Values { get; set; } = new Dictionary<string, JsonElement>();
+    }
+
+    /// <summary>
+    /// The LinksSetValidRequest value of the contract.
+    /// </summary>
+    public partial class LinksSetValidRequest
+    {
+        /// <summary>
+        /// The valid value of the answer.
+        /// </summary>
+        [JsonPropertyName("valid")]
+        public bool Valid { get; set; }
+    }
+
+    /// <summary>
+    /// The MailpreferencesRequestLinkRequest value of the contract.
+    /// </summary>
+    public partial class MailpreferencesRequestLinkRequest
+    {
+        /// <summary>
+        /// The email value of the answer.
+        /// </summary>
+        [JsonPropertyName("email")]
+        public string Email { get; set; } = string.Empty;
+    }
+
+    /// <summary>
+    /// The MailpreferencesSetRequest value of the contract.
+    /// </summary>
+    public partial class MailpreferencesSetRequest
+    {
+        /// <summary>
+        /// The token of a link from a mail, for a person who is not signed in.
+        /// </summary>
+        [JsonPropertyName("token")]
+        public string? Token { get; set; }
+
+        /// <summary>
+        /// Optional mail at all (the categories keep their state).
+        /// </summary>
+        [JsonPropertyName("master")]
+        public bool? Master { get; set; }
+
+        /// <summary>
+        /// Category identifier =&gt; true (on) or false (off).
+        /// </summary>
+        [JsonPropertyName("categories")]
+        public Dictionary<string, JsonElement>? Categories { get; set; }
+
+        /// <summary>
+        /// Category identifier =&gt; immediate, daily or weekly.
+        /// </summary>
+        [JsonPropertyName("frequencies")]
+        public Dictionary<string, JsonElement>? Frequencies { get; set; }
+    }
+
+    /// <summary>
+    /// The MailpreferencesUnsubscribeAllRequest value of the contract.
+    /// </summary>
+    public partial class MailpreferencesUnsubscribeAllRequest
+    {
+        /// <summary>
+        /// The token of a link from a mail, for a person who is not signed in.
+        /// </summary>
+        [JsonPropertyName("token")]
+        public string? Token { get; set; }
+    }
+
+    /// <summary>
+    /// The MediaFocalPointSetRequest value of the contract.
+    /// </summary>
+    public partial class MediaFocalPointSetRequest
+    {
+        /// <summary>
+        /// A draft (editorialDraftsCreate); publishing it publishes the focal point.
+        /// </summary>
+        [JsonPropertyName("version")]
+        public long Version { get; set; }
+
+        /// <summary>
+        /// Default: the draft's initial language.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        /// <summary>
+        /// The focalPoint value of the answer.
+        /// </summary>
+        [JsonPropertyName("focalPoint")]
+        public MediaFocalPoint? FocalPoint { get; set; }
+
+        /// <summary>
+        /// The crop value of the answer.
+        /// </summary>
+        [JsonPropertyName("crop")]
+        public MediaCrop? Crop { get; set; }
+    }
+
+    /// <summary>
+    /// The MediaUploadSignRequest value of the contract.
+    /// </summary>
+    public partial class MediaUploadSignRequest
+    {
+        /// <summary>
+        /// The contentId value of the answer.
+        /// </summary>
+        [JsonPropertyName("contentId")]
+        public long ContentId { get; set; }
+
+        /// <summary>
+        /// A draft of the requester (editorialDraftsCreate).
+        /// </summary>
+        [JsonPropertyName("version")]
+        public long Version { get; set; }
+
+        /// <summary>
+        /// An image, file or media field.
+        /// </summary>
+        [JsonPropertyName("attribute")]
+        public string Attribute { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Default: the draft's initial language.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string? Language { get; set; }
+
+        /// <summary>
+        /// The file name (no path is kept).
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The type value of the answer.
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string? Type { get; set; }
+
+        /// <summary>
+        /// The size of the file in bytes: the address takes no more.
+        /// </summary>
+        [JsonPropertyName("size")]
+        public long Size { get; set; }
+    }
+
+    /// <summary>
+    /// The MediaUploadCommitRequest value of the contract.
+    /// </summary>
+    public partial class MediaUploadCommitRequest
+    {
+        /// <summary>
+        /// The alternative text (image) or the file name shown (file).
+        /// </summary>
+        [JsonPropertyName("text")]
+        public string? Text { get; set; }
+    }
+
+    /// <summary>
+    /// The NotificationsMarkReadRequest value of the contract.
+    /// </summary>
+    public partial class NotificationsMarkReadRequest
+    {
+        /// <summary>
+        /// The read value of the answer.
+        /// </summary>
+        [JsonPropertyName("read")]
+        public bool? Read { get; set; }
+    }
+
+    /// <summary>
+    /// The NotificationsPreferencesSetRequest value of the contract.
+    /// </summary>
+    public partial class NotificationsPreferencesSetRequest
+    {
+        /// <summary>
+        /// The type value of the answer.
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string Type { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The channel value of the answer.
+        /// </summary>
+        [JsonPropertyName("channel")]
+        public string Channel { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The enabled value of the answer.
+        /// </summary>
+        [JsonPropertyName("enabled")]
+        public bool Enabled { get; set; }
+    }
+
+    /// <summary>
+    /// The NotificationsMarkAllReadRequest value of the contract.
+    /// </summary>
+    public partial class NotificationsMarkAllReadRequest
+    {
+        /// <summary>
+        /// A notification type, &lt;source&gt;.&lt;event&gt; (search.saved_matched ...).
+        /// </summary>
+        [JsonPropertyName("type")]
+        public string? Type { get; set; }
+
+        /// <summary>
+        /// The source value of the answer.
+        /// </summary>
+        [JsonPropertyName("source")]
+        public string? Source { get; set; }
+    }
+
+    /// <summary>
+    /// The ObjectsRelationsAddRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsRelationsAddRequest
+    {
+        /// <summary>
+        /// The objectIds value of the answer.
+        /// </summary>
+        [JsonPropertyName("objectIds")]
+        public List<long> ObjectIds { get; set; } = new List<long>();
+    }
+
+    /// <summary>
+    /// The ObjectsRelationsRemoveRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsRelationsRemoveRequest
+    {
+        /// <summary>
+        /// The objectIds value of the answer.
+        /// </summary>
+        [JsonPropertyName("objectIds")]
+        public List<long> ObjectIds { get; set; } = new List<long>();
+    }
+
+    /// <summary>
+    /// The ObjectsSectionsAssignRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsSectionsAssignRequest
+    {
+        /// <summary>
+        /// The nodeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("nodeId")]
+        public long NodeId { get; set; }
+
+        /// <summary>
+        /// subtree: everything below; inherited: below, where it has the section of the node; object: the node's object only.
+        /// </summary>
+        [JsonPropertyName("scope")]
+        public string? Scope { get; set; }
+    }
+
+    /// <summary>
+    /// The ObjectsStatesSetRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsStatesSetRequest
+    {
+        /// <summary>
+        /// group/state, as objects.states answers them.
+        /// </summary>
+        [JsonPropertyName("states")]
+        public List<string> States { get; set; } = new List<string>();
+    }
+
+    /// <summary>
+    /// The ObjectsTrashPurgeRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsTrashPurgeRequest
+    {
+        /// <summary>
+        /// The objectIds value of the answer.
+        /// </summary>
+        [JsonPropertyName("objectIds")]
+        public List<long> ObjectIds { get; set; } = new List<long>();
+    }
+
+    /// <summary>
+    /// The ObjectsTrashRestoreRequest value of the contract.
+    /// </summary>
+    public partial class ObjectsTrashRestoreRequest
+    {
+        /// <summary>
+        /// Below this node instead of the original parent (needed when that is gone).
+        /// </summary>
+        [JsonPropertyName("parentNodeId")]
+        public long? ParentNodeId { get; set; }
+    }
+
+    /// <summary>
+    /// The SearchSavedCreateRequest value of the contract.
+    /// </summary>
+    public partial class SearchSavedCreateRequest
+    {
+        /// <summary>
+        /// The q value of the answer.
+        /// </summary>
+        [JsonPropertyName("q")]
+        public string Q { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Default: the text.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string? Name { get; set; }
+
+        /// <summary>
+        /// The sectionId value of the answer.
+        /// </summary>
+        [JsonPropertyName("sectionId")]
+        public long? SectionId { get; set; }
+
+        /// <summary>
+        /// The subtreeId value of the answer.
+        /// </summary>
+        [JsonPropertyName("subtreeId")]
+        public long? SubtreeId { get; set; }
+
+        /// <summary>
+        /// A bookmark folder of the requester.
+        /// </summary>
+        [JsonPropertyName("folderId")]
+        public long? FolderId { get; set; }
+    }
+
+    /// <summary>
+    /// The SearchSavedAlertSetRequest value of the contract.
+    /// </summary>
+    public partial class SearchSavedAlertSetRequest
+    {
+        /// <summary>
+        /// The enabled value of the answer.
+        /// </summary>
+        [JsonPropertyName("enabled")]
+        public bool Enabled { get; set; }
+    }
+
+    /// <summary>
+    /// The UrlaliasesNodeAddRequest value of the contract.
+    /// </summary>
+    public partial class UrlaliasesNodeAddRequest
+    {
+        /// <summary>
+        /// The alias value of the answer.
+        /// </summary>
+        [JsonPropertyName("alias")]
+        public string Alias { get; set; } = string.Empty;
+
+        /// <summary>
+        /// A locale, e.g. eng-US.
+        /// </summary>
+        [JsonPropertyName("language")]
+        public string Language { get; set; } = string.Empty;
+
+        /// <summary>
+        /// Place the alias at the top instead of below the node's parent.
+        /// </summary>
+        [JsonPropertyName("atRoot")]
+        public bool? AtRoot { get; set; }
+
+        /// <summary>
+        /// The redirects value of the answer.
+        /// </summary>
+        [JsonPropertyName("redirects")]
+        public bool? Redirects { get; set; }
+    }
+
+    /// <summary>
+    /// The UrlaliasesWildcardsAddRequest value of the contract.
+    /// </summary>
+    public partial class UrlaliasesWildcardsAddRequest
+    {
+        /// <summary>
+        /// The source value of the answer.
+        /// </summary>
+        [JsonPropertyName("source")]
+        public string Source { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The destination value of the answer.
+        /// </summary>
+        [JsonPropertyName("destination")]
+        public string Destination { get; set; } = string.Empty;
+
+        /// <summary>
+        /// true: the visitor is redirected (301); false: the destination is shown at the address.
+        /// </summary>
+        [JsonPropertyName("redirect")]
+        public bool? Redirect { get; set; }
+    }
+
+    /// <summary>
+    /// The WebhooksReplayRequest value of the contract.
+    /// </summary>
+    public partial class WebhooksReplayRequest
+    {
+        /// <summary>
+        /// One delivery (X-Exponential-Delivery).
+        /// </summary>
+        [JsonPropertyName("delivery")]
+        public string? Delivery { get; set; }
+
+        /// <summary>
+        /// With from and to: the deliveries of this end point.
+        /// </summary>
+        [JsonPropertyName("endpoint")]
+        public string? Endpoint { get; set; }
+
+        /// <summary>
+        /// ISO 8601, inclusive.
+        /// </summary>
+        [JsonPropertyName("from")]
+        public DateTimeOffset? From { get; set; }
+
+        /// <summary>
+        /// ISO 8601, inclusive; at most 7 days after from.
+        /// </summary>
+        [JsonPropertyName("to")]
+        public DateTimeOffset? To { get; set; }
+
+        /// <summary>
+        /// Which deliveries of the range, by their last attempt.
+        /// </summary>
+        [JsonPropertyName("result")]
+        public string? Result { get; set; }
+    }
+
+    /// <summary>
+    /// The WebhooksCreateRequest value of the contract.
+    /// </summary>
+    public partial class WebhooksCreateRequest
+    {
+        /// <summary>
+        /// The name value of the answer.
+        /// </summary>
+        [JsonPropertyName("name")]
+        public string Name { get; set; } = string.Empty;
+
+        /// <summary>
+        /// http:// or https:// with a host, no user or password.
+        /// </summary>
+        [JsonPropertyName("url")]
+        public string Url { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The events it wants (webhooks.eventKinds); none: every content event.
+        /// </summary>
+        [JsonPropertyName("events")]
+        public List<string>? Events { get; set; }
+
+        /// <summary>
+        /// Only events of these siteaccesses; none: all.
+        /// </summary>
+        [JsonPropertyName("siteAccesses")]
+        public List<string>? SiteAccesses { get; set; }
+
+        /// <summary>
+        /// Only events of these class identifiers; none: all but the excluded ones.
+        /// </summary>
+        [JsonPropertyName("classes")]
+        public List<string>? Classes { get; set; }
+
+        /// <summary>
+        /// Only events below these node ids.
+        /// </summary>
+        [JsonPropertyName("subtrees")]
+        public List<long>? Subtrees { get; set; }
+
+        /// <summary>
+        /// The delivery value of the answer.
+        /// </summary>
+        [JsonPropertyName("delivery")]
+        public string? Delivery { get; set; }
+
+        /// <summary>
+        /// The enabled value of the answer.
+        /// </summary>
+        [JsonPropertyName("enabled")]
+        public bool? Enabled { get; set; }
+    }
+
+    /// <summary>
+    /// The WebhooksUpdateRequest value of the contract.
+    /// </summary>
+    public partial class WebhooksUpdateRequest
+    {
+        /// <summary>
+        /// http:// or https:// with a host, no user or password.
+        /// </summary>
+        [JsonPropertyName("url")]
+        public string? Url { get; set; }
+
+        /// <summary>
+        /// The events it wants (webhooks.eventKinds); none: every content event.
+        /// </summary>
+        [JsonPropertyName("events")]
+        public List<string>? Events { get; set; }
+
+        /// <summary>
+        /// Only events of these siteaccesses; none: all.
+        /// </summary>
+        [JsonPropertyName("siteAccesses")]
+        public List<string>? SiteAccesses { get; set; }
+
+        /// <summary>
+        /// Only events of these class identifiers; none: all but the excluded ones.
+        /// </summary>
+        [JsonPropertyName("classes")]
+        public List<string>? Classes { get; set; }
+
+        /// <summary>
+        /// Only events below these node ids.
+        /// </summary>
+        [JsonPropertyName("subtrees")]
+        public List<long>? Subtrees { get; set; }
+
+        /// <summary>
+        /// The delivery value of the answer.
+        /// </summary>
+        [JsonPropertyName("delivery")]
+        public string? Delivery { get; set; }
+
+        /// <summary>
+        /// The enabled value of the answer.
+        /// </summary>
+        [JsonPropertyName("enabled")]
+        public bool? Enabled { get; set; }
+    }
+
+    /// <summary>
+    /// The WebhooksSecretRotateRequest value of the contract.
+    /// </summary>
+    public partial class WebhooksSecretRotateRequest
+    {
+        /// <summary>
+        /// Seconds the old secret keeps signing beside the new one (at most 7 days); 0: it is gone at once.
+        /// </summary>
+        [JsonPropertyName("graceSeconds")]
+        public long? GraceSeconds { get; set; }
+    }
+
     /// <summary>The values of <see cref="AccessResult.Access"/> the contract names.</summary>
     public static class AccessResultAccesss
     {
@@ -13564,6 +14836,62 @@ namespace ExponentialCMS.Client
 
         /// <summary><c>after</c></summary>
         public const string After = "after";
+    }
+
+    /// <summary>The values of <see cref="CommunityCommentsModerateRequest.Action"/> the contract names.</summary>
+    public static class CommunityCommentsModerateRequestActions
+    {
+        /// <summary><c>hide</c></summary>
+        public const string Hide = "hide";
+
+        /// <summary><c>reveal</c></summary>
+        public const string Reveal = "reveal";
+    }
+
+    /// <summary>The values of <see cref="ObjectsSectionsAssignRequest.Scope"/> the contract names.</summary>
+    public static class ObjectsSectionsAssignRequestScopes
+    {
+        /// <summary><c>subtree</c></summary>
+        public const string Subtree = "subtree";
+
+        /// <summary><c>inherited</c></summary>
+        public const string Inherited = "inherited";
+
+        /// <summary><c>object</c></summary>
+        public const string Object = "object";
+    }
+
+    /// <summary>The values of <see cref="WebhooksReplayRequest.Result"/> the contract names.</summary>
+    public static class WebhooksReplayRequestResults
+    {
+        /// <summary><c>gave-up</c></summary>
+        public const string GaveUp = "gave-up";
+
+        /// <summary><c>sent</c></summary>
+        public const string Sent = "sent";
+
+        /// <summary><c>any</c></summary>
+        public const string Any = "any";
+    }
+
+    /// <summary>The values of <see cref="WebhooksCreateRequest.Delivery"/> the contract names.</summary>
+    public static class WebhooksCreateRequestDeliverys
+    {
+        /// <summary><c>outbox</c></summary>
+        public const string Outbox = "outbox";
+
+        /// <summary><c>queue</c></summary>
+        public const string Queue = "queue";
+    }
+
+    /// <summary>The values of <see cref="WebhooksUpdateRequest.Delivery"/> the contract names.</summary>
+    public static class WebhooksUpdateRequestDeliverys
+    {
+        /// <summary><c>outbox</c></summary>
+        public const string Outbox = "outbox";
+
+        /// <summary><c>queue</c></summary>
+        public const string Queue = "queue";
     }
 
     /// <summary>
