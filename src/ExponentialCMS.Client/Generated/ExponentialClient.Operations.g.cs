@@ -41,6 +41,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AccessCapabilities>> AccessCapabilitiesWithResponseAsync(string nodeIds, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeIds", nodeIds);
             return SendAsync("GET", "access/capabilities", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.AccessCapabilities, cancellationToken);
         }
 
@@ -71,6 +72,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AccessChecks>> AccessCheckWithResponseAsync(string functions, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("functions", functions);
             return SendAsync("GET", "access/check", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.AccessChecks, cancellationToken);
         }
 
@@ -128,7 +130,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AccountNewApiKey>> AccountApiKeysCreateWithResponseAsync(AccountApiKeysCreateRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("functions", functions);
             return SendAsync("POST", "account/api-keys", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.AccountApiKeysCreateRequest), ExponentialJsonContext.Default.AccountNewApiKey, cancellationToken);
         }
 
@@ -644,6 +645,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AnalyticsPopular>> AnalyticsPopularWithResponseAsync(int? subtree = null, string? classes = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "analytics/popular", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.AnalyticsPopular, cancellationToken);
         }
 
@@ -678,6 +682,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AnalyticsPublishing>> AnalyticsPublishingWithResponseAsync(string from, string to, string? classes = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("classes", classes);
             return SendAsync("GET", "analytics/publishing", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.AnalyticsPublishing, cancellationToken);
         }
 
@@ -792,6 +799,20 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<AuditEvents>> AuditEventsWithResponseAsync(string? channel = null, string? name = null, string? user = null, string? login = null, string? @object = null, string? target = null, string? result = null, string? severity = null, string? request = null, string? from = null, string? to = null, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("channel", channel);
+            queryParameters.Add("name", name);
+            queryParameters.Add("user", user);
+            queryParameters.Add("login", login);
+            queryParameters.Add("object", @object);
+            queryParameters.Add("target", target);
+            queryParameters.Add("result", result);
+            queryParameters.Add("severity", severity);
+            queryParameters.Add("request", request);
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "audit/events", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.AuditEvents, cancellationToken);
         }
 
@@ -856,6 +877,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<BookmarksBookmarks>> BookmarksListWithResponseAsync(long? folderId = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("folderId", folderId);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "bookmarks/bookmarks", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.BookmarksBookmarks, cancellationToken);
         }
 
@@ -885,7 +909,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<BookmarksBookmark>> BookmarksAddWithResponseAsync(BookmarksAddRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "bookmarks/bookmarks", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.BookmarksAddRequest), ExponentialJsonContext.Default.BookmarksBookmark, cancellationToken);
         }
 
@@ -1007,6 +1030,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<BulkContentJobPage>> BulkContentJobsListWithResponseAsync(BulkContentJobsListState? state = null, bool? all = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("state", state.ToQueryValue());
+            queryParameters.Add("all", all);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "bulk/content-jobs", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.BulkContentJobPage, cancellationToken);
         }
 
@@ -1036,7 +1063,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<BulkContentJobStart>> BulkContentJobsStartWithResponseAsync(BulkContentJobsStartRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "bulk/content-jobs", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.BulkContentJobsStartRequest), ExponentialJsonContext.Default.BulkContentJobStart, cancellationToken);
         }
 
@@ -1394,6 +1420,13 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CollaborationItems>> CollaborationItemsWithResponseAsync(long? groupId = null, CollaborationItemsStatus? status = null, CollaborationItemsRole? role = null, string? type = null, CollaborationItemsRead? read = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("role", role.ToQueryValue());
+            queryParameters.Add("type", type);
+            queryParameters.Add("read", read.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "collaboration/items", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CollaborationItems, cancellationToken);
         }
 
@@ -1428,6 +1461,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CollaborationItemDetail>> CollaborationItemWithResponseAsync(int id, int? messageLimit = null, int? messageOffset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("messageLimit", messageLimit);
+            queryParameters.Add("messageOffset", messageOffset);
             return SendAsync("GET", "collaboration/items/" + PathSegment(id), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CollaborationItemDetail, cancellationToken);
         }
 
@@ -1778,6 +1813,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommerceOrders>> CommerceOrdersWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "commerce/orders", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CommerceOrders, cancellationToken);
         }
 
@@ -1848,6 +1885,12 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommerceProducts>> CommerceProductsWithResponseAsync(long? parentNodeId = null, string? q = null, CommerceProductsSort? sort = null, string? currency = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("parentNodeId", parentNodeId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("currency", currency);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "commerce/products", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CommerceProducts, cancellationToken);
         }
 
@@ -1880,6 +1923,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommerceProductDetail>> CommerceProductWithResponseAsync(long nodeId, string? currency = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("currency", currency);
             return SendAsync("GET", "commerce/products/" + PathSegment(nodeId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CommerceProductDetail, cancellationToken);
         }
 
@@ -1937,7 +1981,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommerceWishlist>> CommerceWishlistAddWithResponseAsync(CommerceWishlistAddRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("currency", currency);
             return SendAsync("POST", "commerce/wishlist/items", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.CommerceWishlistAddRequest), ExponentialJsonContext.Default.CommerceWishlist, cancellationToken);
         }
 
@@ -2003,6 +2046,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommunityEntries>> CommunityCommentsListWithResponseAsync(long nodeId, CommunityCommentsListOrder? order = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "community/comments", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CommunityEntries, cancellationToken);
         }
 
@@ -2032,7 +2079,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommunityEntry>> CommunityCommentsAddWithResponseAsync(CommunityCommentsAddRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "community/comments", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.CommunityCommentsAddRequest), ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
         }
 
@@ -2126,6 +2172,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommunityReviews>> CommunityReviewsListWithResponseAsync(long nodeId, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "community/reviews", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.CommunityReviews, cancellationToken);
         }
 
@@ -2155,7 +2203,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<CommunityEntry>> CommunityReviewsAddWithResponseAsync(CommunityReviewsAddRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("limit", limit);
             return SendAsync("POST", "community/reviews", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.CommunityReviewsAddRequest), ExponentialJsonContext.Default.CommunityEntry, cancellationToken);
         }
 
@@ -2187,6 +2234,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<Content>> GetContentByRemoteIdWithResponseAsync(string remoteId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
             return SendAsync("GET", "content/remote/" + PathSegment(remoteId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
@@ -2218,6 +2267,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<Content>> GetContentWithResponseAsync(long contentId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
             return SendAsync("GET", "content/" + PathSegment(contentId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
@@ -2254,6 +2305,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ContentclassesList>> ContentclassesListWithResponseAsync(long? groupId = null, string? q = null, string? remoteId = null, bool? container = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("remoteId", remoteId);
+            queryParameters.Add("container", container);
             return SendAsync("GET", "contentclasses", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ContentclassesList, cancellationToken);
         }
 
@@ -2528,6 +2583,11 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialInbox>> EditorialInboxWithResponseAsync(EditorialInboxStatus? status = null, EditorialInboxRole? role = null, string? type = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("role", role.ToQueryValue());
+            queryParameters.Add("type", type);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "editorial/inbox", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialInbox, cancellationToken);
         }
 
@@ -2680,6 +2740,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialMyDraftPage>> EditorialMyDraftsWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "editorial/my-drafts", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialMyDraftPage, cancellationToken);
         }
 
@@ -2716,6 +2778,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialDiff>> EditorialDiffWithResponseAsync(long objectId, int from, int? to = null, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("language", language);
             return SendAsync("GET", "editorial/objects/" + PathSegment(objectId) + "/diff", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialDiff, cancellationToken);
         }
 
@@ -2840,6 +2905,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialLock>> EditorialLockGetWithResponseAsync(long objectId, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
             return SendAsync("GET", "editorial/objects/" + PathSegment(objectId) + "/lock", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialLock, cancellationToken);
         }
 
@@ -3063,6 +3129,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialVersionPage>> EditorialVersionsWithResponseAsync(long objectId, EditorialVersionsStatus? status = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "editorial/objects/" + PathSegment(objectId) + "/versions", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialVersionPage, cancellationToken);
         }
 
@@ -3160,6 +3229,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EditorialForm>> EditorialDraftsFormWithResponseAsync(long objectId, int version, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
             return SendAsync("GET", "editorial/objects/" + PathSegment(objectId) + "/versions/" + PathSegment(version) + "/form", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EditorialForm, cancellationToken);
         }
 
@@ -3295,6 +3365,11 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<EventsFeed>> EventsFeedWithResponseAsync(string? after = null, string? events = null, string? classes = null, long? subtreeId = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("after", after);
+            queryParameters.Add("events", events);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("subtreeId", subtreeId);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "events/feed", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.EventsFeed, cancellationToken);
         }
 
@@ -3352,7 +3427,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ExportPdfStart>> ExportPdfWithResponseAsync(ExportPdfRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("limit", limit);
             return SendAsync("POST", "export/pdf", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.ExportPdfRequest), ExponentialJsonContext.Default.ExportPdfStart, cancellationToken);
         }
 
@@ -3535,6 +3609,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<FormsSubmissions>> FormsSubmissionsWithResponseAsync(long nodeId, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "forms/forms/" + PathSegment(nodeId) + "/submissions", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.FormsSubmissions, cancellationToken);
         }
 
@@ -3682,6 +3758,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<I18nCoverage>> I18nCoverageWithResponseAsync(int? subtree = null, bool? all = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("all", all);
             return SendAsync("GET", "i18n/coverage", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.I18nCoverage, cancellationToken);
         }
 
@@ -3780,6 +3858,12 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<LinksList>> LinksListWithResponseAsync(bool? valid = null, LinksListChecked? @checked = null, string? q = null, LinksListSort? sort = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("valid", valid);
+            queryParameters.Add("checked", @checked.ToQueryValue());
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "links", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.LinksList, cancellationToken);
         }
 
@@ -3872,6 +3956,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<Content>> GetLocationWithResponseAsync(long locationId, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
             return SendAsync("GET", "locations/" + PathSegment(locationId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
@@ -3917,6 +4003,15 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ContentPage>> ListChildrenWithResponseAsync(long locationId, string? lang = null, string? imageAliases = null, int? limit = null, int? offset = null, string? cursor = null, SortField? sort = null, SortOrder? order = null, string? classes = null, int? depth = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("cursor", cursor);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("class", classes);
+            queryParameters.Add("depth", depth);
             return SendAsync("GET", "locations/" + PathSegment(locationId) + "/children", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ContentPage, cancellationToken);
         }
 
@@ -3946,7 +4041,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MailpreferencesLink>> MailpreferencesRequestLinkWithResponseAsync(MailpreferencesRequestLinkRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("depth", depth);
             return SendAsync("POST", "mailpreferences/link", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.MailpreferencesRequestLinkRequest), ExponentialJsonContext.Default.MailpreferencesLink, cancellationToken);
         }
 
@@ -3977,6 +4071,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesGetWithResponseAsync(string? token = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("token", token);
             return SendAsync("GET", "mailpreferences/preferences", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
@@ -4006,7 +4101,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesSetWithResponseAsync(MailpreferencesSetRequest? body = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("token", token);
             return SendAsync("POST", "mailpreferences/preferences", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.MailpreferencesSetRequest), ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
@@ -4036,7 +4130,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MailpreferencesPreferences>> MailpreferencesUnsubscribeAllWithResponseAsync(MailpreferencesUnsubscribeAllRequest? body = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("token", token);
             return SendAsync("POST", "mailpreferences/unsubscribe", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.MailpreferencesUnsubscribeAllRequest), ExponentialJsonContext.Default.MailpreferencesPreferences, cancellationToken);
         }
 
@@ -4099,6 +4192,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MediaMetadata>> MediaMetadataWithResponseAsync(long contentId, string attribute, string? language = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
             return SendAsync("GET", "media/files/" + PathSegment(contentId) + "/" + PathSegment(attribute), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.MediaMetadata, cancellationToken);
         }
 
@@ -4135,6 +4229,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<MediaImage>> MediaImageWithResponseAsync(long contentId, string attribute, string? language = null, string? aliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("language", language);
+            queryParameters.Add("aliases", aliases);
             return SendAsync("GET", "media/images/" + PathSegment(contentId) + "/" + PathSegment(attribute), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.MediaImage, cancellationToken);
         }
 
@@ -4290,6 +4386,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<JsonElement>> MigrationsWithResponseAsync(string? state = null, string? source = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("state", state);
+            queryParameters.Add("source", source);
             return SendAsync("GET", "migration", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
@@ -4322,6 +4420,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<JsonElement>> MigrationRunsWithResponseAsync(string? limit = null, string? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "migration/runs", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.JsonElement, cancellationToken);
         }
 
@@ -4410,6 +4510,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<NavigationBreadcrumb>> NavigationBreadcrumbWithResponseAsync(long nodeId, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
             return SendAsync("GET", "navigation/breadcrumb", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.NavigationBreadcrumb, cancellationToken);
         }
 
@@ -4448,6 +4549,11 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<NavigationMenu>> NavigationMenuWithResponseAsync(long? rootNodeId = null, NavigationMenuKind? kind = null, string? classes = null, int? depth = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("rootNodeId", rootNodeId);
+            queryParameters.Add("kind", kind.ToQueryValue());
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("depth", depth);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "navigation/menu", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.NavigationMenu, cancellationToken);
         }
 
@@ -4490,6 +4596,13 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<NotificationsPage>> NotificationsListWithResponseAsync(string? type = null, string? source = null, NotificationsListState? state = null, string? from = null, string? to = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("type", type);
+            queryParameters.Add("source", source);
+            queryParameters.Add("state", state.ToQueryValue());
+            queryParameters.Add("from", from);
+            queryParameters.Add("to", to);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "notifications/notifications", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.NotificationsPage, cancellationToken);
         }
 
@@ -4756,6 +4869,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ObjectsRelations>> ObjectsRelationsWithResponseAsync(long objectId, ObjectsRelationsDirection? direction = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("direction", direction.ToQueryValue());
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "objects/relations/" + PathSegment(objectId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ObjectsRelations, cancellationToken);
         }
 
@@ -4976,6 +5091,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ObjectsTrash>> ObjectsTrashWithResponseAsync(string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "objects/trash", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ObjectsTrash, cancellationToken);
         }
 
@@ -5005,7 +5123,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ObjectsPurged>> ObjectsTrashPurgeWithResponseAsync(ObjectsTrashPurgeRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "objects/trash/purge", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.ObjectsTrashPurgeRequest), ExponentialJsonContext.Default.ObjectsPurged, cancellationToken);
         }
 
@@ -5092,6 +5209,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<OperationsList>> OperationsListWithResponseAsync(string? set = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("set", set);
             return SendAsync("GET", "operations", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.OperationsList, cancellationToken);
         }
 
@@ -5158,6 +5276,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<Content>> ResolvePathWithResponseAsync(string? urlAlias = null, string? path = null, string? lang = null, string? imageAliases = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("urlAlias", urlAlias);
+            queryParameters.Add("path", path);
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
             return SendAsync("GET", "resolve", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.Content, cancellationToken);
         }
 
@@ -5252,6 +5374,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<RolesAssignments>> RolesAssignmentsWithResponseAsync(int id, string? q = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "roles/" + PathSegment(id) + "/assignments", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.RolesAssignments, cancellationToken);
         }
 
@@ -5293,6 +5418,14 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ContentPage>> SearchWithResponseAsync(string q, string? classes = null, long? parentLocationId = null, string? lang = null, string? imageAliases = null, int? limit = null, int? offset = null, string? cursor = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("class", classes);
+            queryParameters.Add("parentLocationId", parentLocationId);
+            queryParameters.Add("lang", lang ?? Options.Language);
+            queryParameters.Add("imageAliases", imageAliases ?? Options.ImageAliases);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("cursor", cursor);
             return SendAsync("GET", "search", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ContentPage, cancellationToken);
         }
 
@@ -5323,6 +5456,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchPage>> SearchPageWithResponseAsync(string? path = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
             return SendAsync("GET", "search/page", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchPage, cancellationToken);
         }
 
@@ -5373,6 +5507,17 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchResults>> SearchQueryWithResponseAsync(string? q = null, string? classes = null, string? subtree = null, string? sections = null, string? publishedAfter = null, string? publishedBefore = null, string? language = null, SearchQuerySort? sort = null, string? facets = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("sections", sections);
+            queryParameters.Add("publishedAfter", publishedAfter);
+            queryParameters.Add("publishedBefore", publishedBefore);
+            queryParameters.Add("language", language);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("facets", facets);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "search/query", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchResults, cancellationToken);
         }
 
@@ -5430,7 +5575,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchSaved>> SearchSavedCreateWithResponseAsync(SearchSavedCreateRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "search/saved", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.SearchSavedCreateRequest), ExponentialJsonContext.Default.SearchSaved, cancellationToken);
         }
 
@@ -5555,6 +5699,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchResults>> SearchSavedRunWithResponseAsync(int id, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "search/saved/" + PathSegment(id) + "/run", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchResults, cancellationToken);
         }
 
@@ -5591,6 +5737,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchSimilar>> SearchSimilarWithResponseAsync(long nodeId, string? classes = null, bool? sameClass = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("sameClass", sameClass);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "search/similar", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchSimilar, cancellationToken);
         }
 
@@ -5621,6 +5771,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchSpelling>> SearchSpellWithResponseAsync(string q, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
             return SendAsync("GET", "search/spell", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchSpelling, cancellationToken);
         }
 
@@ -5653,6 +5804,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchSuggestions>> SearchSuggestWithResponseAsync(string q, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "search/suggest", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchSuggestions, cancellationToken);
         }
 
@@ -5687,6 +5840,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SearchTopPhrases>> SearchTopWithResponseAsync(int? limit = null, int? offset = null, bool? zeroHits = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
+            queryParameters.Add("zeroHits", zeroHits);
             return SendAsync("GET", "search/top", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SearchTopPhrases, cancellationToken);
         }
 
@@ -5749,6 +5905,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SeoRedirects>> SeoRedirectsWithResponseAsync(int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "seo/redirects", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SeoRedirects, cancellationToken);
         }
 
@@ -5781,6 +5939,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SeoResolution>> SeoResolveWithResponseAsync(string path, string? query = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
+            queryParameters.Add("query", query);
             return SendAsync("GET", "seo/resolve", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SeoResolution, cancellationToken);
         }
 
@@ -5817,6 +5977,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<SeoSitemap>> SeoSitemapWithResponseAsync(int? subtree = null, string? classes = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("subtree", subtree);
+            queryParameters.Add("classes", classes);
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "seo/sitemap", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.SeoSitemap, cancellationToken);
         }
 
@@ -5939,6 +6103,8 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<UrlaliasesNode>> UrlaliasesNodeWithResponseAsync(long nodeId, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "urlaliases/nodes/" + PathSegment(nodeId), queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.UrlaliasesNode, cancellationToken);
         }
 
@@ -6037,6 +6203,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<UrlaliasesWildcards>> UrlaliasesWildcardsWithResponseAsync(string? q = null, UrlaliasesWildcardsKind? kind = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("q", q);
+            queryParameters.Add("kind", kind.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "urlaliases/wildcards", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.UrlaliasesWildcards, cancellationToken);
         }
 
@@ -6066,7 +6236,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<UrlaliasesWildcard>> UrlaliasesWildcardsAddWithResponseAsync(UrlaliasesWildcardsAddRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("offset", offset);
             return SendAsync("POST", "urlaliases/wildcards", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.UrlaliasesWildcardsAddRequest), ExponentialJsonContext.Default.UrlaliasesWildcard, cancellationToken);
         }
 
@@ -6140,6 +6309,14 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<UsersList>> UsersListWithResponseAsync(UsersListFilter? filter = null, int? days = null, long? groupNodeId = null, string? q = null, UsersListSort? sort = null, UsersListOrder? order = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("filter", filter.ToQueryValue());
+            queryParameters.Add("days", days);
+            queryParameters.Add("groupNodeId", groupNodeId);
+            queryParameters.Add("q", q);
+            queryParameters.Add("sort", sort.ToQueryValue());
+            queryParameters.Add("order", order.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "users", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.UsersList, cancellationToken);
         }
 
@@ -6259,6 +6436,10 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<ViewResolution>> ViewResolveWithResponseAsync(string? path = null, long? nodeId = null, string? viewMode = null, string? query = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("path", path);
+            queryParameters.Add("nodeId", nodeId);
+            queryParameters.Add("viewMode", viewMode);
+            queryParameters.Add("query", query);
             return SendAsync("GET", "view/resolve", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.ViewResolution, cancellationToken);
         }
 
@@ -6293,6 +6474,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<WebhooksDeliveries>> WebhooksDeliveriesWithResponseAsync(string? endpoint = null, WebhooksDeliveriesResult? result = null, int? limit = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("endpoint", endpoint);
+            queryParameters.Add("result", result.ToQueryValue());
+            queryParameters.Add("limit", limit);
             return SendAsync("GET", "webhooks/deliveries", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.WebhooksDeliveries, cancellationToken);
         }
 
@@ -6322,7 +6506,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<WebhooksReplay>> WebhooksReplayWithResponseAsync(WebhooksReplayRequest? body = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("limit", limit);
             return SendAsync("POST", "webhooks/deliveries/replay", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.WebhooksReplayRequest), ExponentialJsonContext.Default.WebhooksReplay, cancellationToken);
         }
 
@@ -6380,7 +6563,6 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<WebhooksSaved>> WebhooksCreateWithResponseAsync(WebhooksCreateRequest body, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
-            queryParameters.Add("limit", limit);
             return SendAsync("POST", "webhooks/endpoints", queryParameters, null, body is null ? null : JsonSerializer.SerializeToUtf8Bytes(body, ExponentialJsonContext.Default.WebhooksCreateRequest), ExponentialJsonContext.Default.WebhooksSaved, cancellationToken);
         }
 
@@ -6589,6 +6771,7 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<WorkflowsList>> WorkflowsListWithResponseAsync(long? groupId = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("groupId", groupId);
             return SendAsync("GET", "workflows/definitions", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.WorkflowsList, cancellationToken);
         }
 
@@ -6653,6 +6836,9 @@ namespace ExponentialCMS.Client
         public Task<ExponentialResponse<WorkflowsProcesses>> WorkflowsProcessesWithResponseAsync(WorkflowsProcessesStatus? status = null, int? limit = null, int? offset = null, string? ifNoneMatch = null, CancellationToken cancellationToken = default)
         {
             var queryParameters = new QueryBuilder();
+            queryParameters.Add("status", status.ToQueryValue());
+            queryParameters.Add("limit", limit);
+            queryParameters.Add("offset", offset);
             return SendAsync("GET", "workflows/processes", queryParameters, ifNoneMatch, null, ExponentialJsonContext.Default.WorkflowsProcesses, cancellationToken);
         }
 
