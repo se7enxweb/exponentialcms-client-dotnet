@@ -230,6 +230,43 @@ namespace ExponentialCMS.Client.Tests
             return new HttpResponseMessage(status) { Content = new StringContent(body, Encoding.UTF8, mediaType) };
         }
 
+        [Fact]
+        public async Task PostsAJsonBody()
+        {
+            string? sent = null;
+            string? contentType = null;
+            var stub = new StubHandler(request =>
+            {
+                sent = request.Content!.ReadAsStringAsync().GetAwaiter().GetResult();
+                contentType = request.Content.Headers.ContentType!.MediaType;
+                return Json(HttpStatusCode.OK,
+                    "{\"id\":5,\"kind\":\"node\",\"nodeId\":59,\"name\":\"About us\",\"folderId\":0,\"readable\":true,\"url\":\"/About-us\"}");
+            });
+            using var client = Client(stub, new ExponentialClientOptions());
+
+            var bookmark = await client.BookmarksAddAsync(new BookmarksAddRequest { NodeId = 59 });
+
+            Assert.Equal(5L, bookmark.Id);
+            Assert.Equal(HttpMethod.Post, stub.Last!.Method);
+            Assert.Equal("https://www.example.com/api/content/v1/bookmarks/bookmarks", stub.Last.RequestUri!.ToString());
+            Assert.Equal("application/json", contentType);
+            Assert.Contains("\"nodeId\":59", sent);
+        }
+
+        [Fact]
+        public async Task ResolveSendsTheAliasAsUrlAliasAndPath()
+        {
+            var stub = new StubHandler(_ => Json(HttpStatusCode.NotFound,
+                "{\"type\":\"urn:exponential:problem:not_found\",\"title\":\"Not found\",\"status\":404,\"code\":\"not_found\"}", "application/problem+json"));
+            using var client = Client(stub, new ExponentialClientOptions());
+
+            await Assert.ThrowsAsync<ExponentialNotFoundException>(() => client.ResolveAsync("/About-us"));
+
+            var query = Uri.UnescapeDataString(stub.Last!.RequestUri!.Query);
+            Assert.Contains("urlAlias=/About-us", query);
+            Assert.Contains("path=/About-us", query);
+        }
+
         private sealed class StubHandler : HttpMessageHandler
         {
             private readonly Func<HttpRequestMessage, HttpResponseMessage> _answer;
