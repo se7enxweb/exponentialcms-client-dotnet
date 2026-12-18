@@ -261,6 +261,20 @@ namespace ExponentialCMS.Client
             var snippet = body is null ? null : (body.Length > 2000 ? body.Substring(0, 2000) : body);
             return ExponentialApiException.Create(status, problem, snippet, retryAfter, response.RequestMessage?.RequestUri);
         }
+
+        /// <summary>
+        /// The content at a URL alias of the site (<c>GET /resolve</c>), e.g. <c>/About-us</c>. The alias is sent as
+        /// <c>urlAlias</c> and as the deprecated <c>path</c>: a kernel before the 6.0.15 contract knows only
+        /// <c>path</c>, a current one takes <c>urlAlias</c> when both are sent.
+        /// </summary>
+        /// <param name="urlAlias">The URL alias; / is the root of the siteaccess.</param>
+        /// <param name="lang">The translation to read; default: the client's language.</param>
+        /// <param name="imageAliases">Comma separated image aliases each image field lists.</param>
+        /// <param name="cancellationToken">Cancels the request.</param>
+        /// <returns>The content at the alias.</returns>
+        public Task<Content> ResolveAsync(string urlAlias, string? lang = null, string? imageAliases = null,
+            CancellationToken cancellationToken = default)
+            => ResolvePathAsync(urlAlias, urlAlias, lang, imageAliases, cancellationToken);
     }
 
     /// <summary>The settings of an <see cref="ExponentialClient"/>.</summary>
@@ -357,19 +371,5 @@ namespace ExponentialCMS.Client
                 ? contentValues.FirstOrDefault()
                 : null;
         }
-
-        /// <summary>
-        /// The content at a URL alias of the site (<c>GET /resolve</c>), e.g. <c>/About-us</c>. The alias is sent as
-        /// <c>urlAlias</c> and as the deprecated <c>path</c>: a kernel before the 6.0.15 contract knows only
-        /// <c>path</c>, a current one takes <c>urlAlias</c> when both are sent.
-        /// </summary>
-        /// <param name="urlAlias">The URL alias; / is the root of the siteaccess.</param>
-        /// <param name="lang">The translation to read; default: the client's language.</param>
-        /// <param name="imageAliases">Comma separated image aliases each image field lists.</param>
-        /// <param name="cancellationToken">Cancels the request.</param>
-        /// <returns>The content at the alias.</returns>
-        public Task<Content> ResolveAsync(string urlAlias, string? lang = null, string? imageAliases = null,
-            CancellationToken cancellationToken = default)
-            => ResolvePathAsync(urlAlias, urlAlias, lang, imageAliases, cancellationToken);
     }
 }

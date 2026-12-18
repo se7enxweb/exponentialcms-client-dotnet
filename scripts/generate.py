@@ -304,14 +304,14 @@ for op in operations:
         t = p["type"]
         sig.append(f"{t} {p['name']}" if p["required"] else f"{t}? {p['name']} = null")
         args.append(p["name"])
-    if body and len(params) == required_count:
-        sig.append(f"{body['type']} body" if body["required"] else f"{body['type']}? body = null")
-        args.append("body")
         if p["in"] == "query":
             value = p["name"] + (".ToQueryValue()" if p["enum"] and not p["required"] else "")
             if p["wire"] in PARAMETER_DEFAULTS:
                 value = f"{value} ?? {PARAMETER_DEFAULTS[p['wire']]}"
             query.append(f"            queryParameters.Add(\"{p['wire']}\", {value});")
+    if body and len(params) == required_count:
+        sig.append(f"{body['type']} body" if body["required"] else f"{body['type']}? body = null")
+        args.append("body")
     path_expr = '"' + re.sub(r"\{([^}]+)\}", lambda m: '" + PathSegment(' + parameter_name(m.group(1)) + ') + "', op["path"].lstrip("/")) + '"'
     path_expr = path_expr.replace(' + ""', "")
     pdocs = "\n".join(f"        /// <param name=\"{p['name'].lstrip('@')}\">{xml(p['description'])}</param>" for p in params)
