@@ -132,6 +132,7 @@ namespace ExponentialCMS.Client
             string relativePath,
             QueryBuilder query,
             string? ifNoneMatch,
+            string? ifMatch,
             byte[]? body,
             JsonTypeInfo<T> typeInfo,
             CancellationToken cancellationToken)
@@ -150,6 +151,11 @@ namespace ExponentialCMS.Client
             if (!string.IsNullOrEmpty(ifNoneMatch))
             {
                 request.Headers.TryAddWithoutValidation("If-None-Match", ifNoneMatch);
+            }
+
+            if (!string.IsNullOrEmpty(ifMatch))
+            {
+                request.Headers.TryAddWithoutValidation("If-Match", ifMatch);
             }
 
             var token = await GetTokenAsync(cancellationToken).ConfigureAwait(false);

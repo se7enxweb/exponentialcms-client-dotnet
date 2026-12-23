@@ -174,6 +174,48 @@ namespace ExponentialCMS.Client.Tests
             Assert.Equal("\"e1\"", answer.ETag);
         }
 
+        private const string DraftJson =
+            "{\"objectId\":101,\"version\":3,\"status\":\"draft\",\"creatorId\":14,\"mine\":true," +
+            "\"created\":\"2026-12-23T10:00:00+00:00\",\"modified\":\"2026-12-23T10:05:00+00:00\",\"initialLanguage\":\"eng-GB\",\"languages\":[\"eng-GB\"]}";
+
+        [Fact]
+        public async Task SendsIfMatchOnADraftWrite()
+        {
+            var stub = new StubHandler(request =>
+            {
+                var response = Json(HttpStatusCode.OK, DraftJson);
+                response.Headers.ETag = new System.Net.Http.Headers.EntityTagHeaderValue("\"d4\"");
+                return response;
+            });
+            using var client = Client(stub, new ExponentialClientOptions());
+            var body = new EditorialDraftsUpdateRequest { Fields = new List<EditorialField> { new EditorialField { Identifier = "title", Value = "Hello" } } };
+
+            var answer = await client.EditorialDraftsUpdateWithResponseAsync(101, 3, body, ifMatch: "\"d3\"");
+
+            Assert.Equal(new HttpMethod("PATCH"), stub.Last!.Method);
+            Assert.Equal("https://www.example.com/api/content/v1/editorial/objects/101/versions/3", stub.Last.RequestUri!.ToString());
+            Assert.Equal("\"d3\"", stub.Last.Headers.GetValues("If-Match").Single());
+            Assert.False(stub.Last.Headers.Contains("If-None-Match"));
+            Assert.Equal(3L, answer.Value!.Version);
+            Assert.Equal("\"d4\"", answer.ETag);
+
+            await client.EditorialDraftsUpdateAsync(101, 3, body);
+            Assert.False(stub.Last!.Headers.Contains("If-Match"));
+        }
+
+        [Fact]
+        public async Task AStaleIfMatchIsAPreconditionFailure()
+        {
+            var stub = new StubHandler(_ => Json((HttpStatusCode)412,
+                "{\"type\":\"urn:exponential:problem:conflict\",\"title\":\"Conflict\",\"status\":412,\"code\":\"conflict\"}", "application/problem+json"));
+            using var client = Client(stub, new ExponentialClientOptions());
+
+            var e = await Assert.ThrowsAnyAsync<ExponentialApiException>(() => client.EditorialDraftsPublishAsync(101, 3, ifMatch: "\"d3\""));
+
+            Assert.Equal(412, e.StatusCode);
+            Assert.Equal("\"d3\"", stub.Last!.Headers.GetValues("If-Match").Single());
+        }
+
         [Fact]
         public async Task CancellationIsPassedOn()
         {
