@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.0.4
+
+- Added: The draft writes of the editorial feature set (`EditorialDraftsCreateAsync`, `EditorialDraftsUpdateAsync`,
+  `EditorialDraftsPublishAsync` and their `...WithResponseAsync` forms) take an `ifMatch`, sent as `If-Match`: the
+  server answers 412 and writes nothing when the draft changed since it was read. `scripts/generate.py` gives an
+  operation that ifMatch when the contract lists an `If-Match` header parameter, and the transport sends it the same
+  way as `If-None-Match`.
+- Updated: The client is generated from the kernel contract `31fe00d0c923` (se7enxweb/exponential `c34d12d483`).
+- Added: Tests that a draft write sends `If-Match` when given and leaves it out when not, and that a 412 answer is an
+  `ExponentialApiException` with its status.
+
 ## 0.0.3
 
 - Fixed: The write operations of 0.0.2 (POST, PUT, PATCH, DELETE) were sent as GET without their request body:

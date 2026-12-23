@@ -224,10 +224,15 @@ for path, item in doc.get("paths", {}).items():
         if not op:
             continue
         params = []
+        if_match = False
         for raw in item.get("parameters", []) + op.get("parameters", []):
             ref = raw.get("$ref", "")
             p = resolve(raw)
             if p["in"] == "header":
+                # If-Match makes a write conditional (412 when what it changes has changed since it was read): the
+                # transport sends it the same way as If-None-Match, which comes from a 304 answer below.
+                if p["name"].lower() == "if-match":
+                    if_match = True
                 continue
             schema = p.get("schema", {})
             name = parameter_name(p["name"])
@@ -264,7 +269,7 @@ for path, item in doc.get("paths", {}).items():
         result = ref_name(schema["$ref"]) if "$ref" in schema else "JsonElement"
         operations.append({"id": op["operationId"], "path": path, "method": method.upper(), "params": params, "body": body,
                            "summary": op.get("summary", ""), "description": op.get("description", ""),
-                           "result": result, "notModified": "304" in op.get("responses", {})})
+                           "result": result, "notModified": "304" in op.get("responses", {}), "ifMatch": if_match})
 
 # The models, after the operations: a request body that is not a component becomes a class of its own.
 models = [HEADER, "using System;\nusing System.Collections.Generic;\nusing System.Text.Json;\nusing System.Text.Json.Serialization;\n",
@@ -329,31 +334,34 @@ for op in operations:
     nm = ", string? ifNoneMatch = null" if op["notModified"] else ""
     nm_doc = ("\n        /// <param name=\"ifNoneMatch\">The ETag of an answer the caller has: when it is still current, the result "
               "has <see cref=\"ExponentialResponse{T}.NotModified\"/> set and no value.</param>") if op["notModified"] else ""
+    im = ", string? ifMatch = null" if op["ifMatch"] else ""
+    im_doc = ("\n        /// <param name=\"ifMatch\">The ETag of what the change is about, as the caller read it: when it changed "
+              "since, the server answers 412 and nothing is written. Without it the change is not checked.</param>") if op["ifMatch"] else ""
     ct_doc = "        /// <param name=\"cancellationToken\">Cancels the request.</param>"
     result = op["result"]
     ops.append(f"""        /// <summary>
 {summary}
         /// </summary>
-{remarks}{pdocs + chr(10) if pdocs else ''}{ct_doc}
+{remarks}{pdocs + chr(10) if pdocs else ''}{im_doc.lstrip(chr(10)) + chr(10) if im_doc else ''}{ct_doc}
         /// <returns>The answer of <c>{op['method']} {op['path']}</c>.</returns>
 {exc}
-        public async Task<{result}> {name}Async({', '.join(sig + [ct])})
+        public async Task<{result}> {name}Async({', '.join(sig + ([im.lstrip(', ')] if im else []) + [ct])})
         {{
-            var response = await {name}WithResponseAsync({', '.join(args + (['null'] if op['notModified'] else []) + ['cancellationToken'])}).ConfigureAwait(false);
+            var response = await {name}WithResponseAsync({', '.join(args + (['ifMatch'] if op['ifMatch'] else []) + (['null'] if op['notModified'] else []) + ['cancellationToken'])}).ConfigureAwait(false);
             return response.Value!;
         }}
 
         /// <summary>
 {summary} With the status and the headers of the answer (ETag, schema hash, cache tags).
         /// </summary>
-{pdocs + chr(10) if pdocs else ''}{nm_doc.lstrip(chr(10)) + chr(10) if nm_doc else ''}{ct_doc}
+{pdocs + chr(10) if pdocs else ''}{im_doc.lstrip(chr(10)) + chr(10) if im_doc else ''}{nm_doc.lstrip(chr(10)) + chr(10) if nm_doc else ''}{ct_doc}
         /// <returns>The answer of <c>{op['method']} {op['path']}</c> and its headers.</returns>
 {exc}
-        public Task<ExponentialResponse<{result}>> {name}WithResponseAsync({', '.join(sig)}{', ' if sig else ''}{nm.lstrip(', ') + ', ' if nm else ''}{ct})
+        public Task<ExponentialResponse<{result}>> {name}WithResponseAsync({', '.join(sig)}{', ' if sig else ''}{im.lstrip(', ') + ', ' if im else ''}{nm.lstrip(', ') + ', ' if nm else ''}{ct})
         {{
             var queryParameters = new QueryBuilder();
 {chr(10).join(query)}
-            return SendAsync("{op['method']}", {path_expr}, queryParameters, {'ifNoneMatch' if op['notModified'] else 'null'}, {body_expr}, ExponentialJsonContext.Default.{result}, cancellationToken);
+            return SendAsync("{op['method']}", {path_expr}, queryParameters, {'ifNoneMatch' if op['notModified'] else 'null'}, {'ifMatch' if op['ifMatch'] else 'null'}, {body_expr}, ExponentialJsonContext.Default.{result}, cancellationToken);
         }}
 """.replace("{\n\n            var queryParameters", "{\n            var queryParameters").replace("new QueryBuilder();\n\n", "new QueryBuilder();\n"))
 ops.append("    }\n}\n")

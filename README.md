@@ -12,7 +12,7 @@ NuGet package: **ExponentialCMS.Client**. Targets `net8.0` and `netstandard2.0`,
 - System.Text.Json with source generation: no reflection, safe to trim and to compile with Native AOT
 - errors as typed exceptions carrying the RFC 9457 problem the server sent
 - API key or OAuth2 bearer token, or a token provider that refreshes
-- ETags (`If-None-Match`, 304), the schema hash and cache tags of every answer
+- ETags (`If-None-Match`, 304; `If-Match`, 412 on the draft writes), the schema hash and cache tags of every answer
 - XML documentation on every public type and member
 
 The models and operations (`src/ExponentialCMS.Client/Generated`) are not written by hand: `scripts/generate.py`
@@ -77,6 +77,16 @@ var first = await client.GetContentWithResponseAsync(57);
 var again = await client.GetContentWithResponseAsync(57, ifNoneMatch: first.ETag);
 if (again.NotModified) { /* first.Value is current */ }
 if (first.SchemaHash != ExponentialClient.ContractSchemaHash) { /* the site's contract changed since this client */ }
+```
+
+The draft writes of the editorial feature set (`EditorialDraftsCreateAsync`, `EditorialDraftsUpdateAsync`,
+`EditorialDraftsPublishAsync` and their `...WithResponseAsync` forms) take an `ifMatch`: the ETag of the draft as it was
+read. When the draft changed since, the server answers 412 and writes nothing (an `ExponentialApiException` with
+`StatusCode` 412); without it the write is not checked.
+
+```csharp
+var draft = await client.EditorialDraftsUpdateWithResponseAsync(101, 3, changes);
+await client.EditorialDraftsPublishAsync(101, 3, ifMatch: draft.ETag);
 ```
 
 The schema type `Version` is `ContractVersion` here and `Range` is `RangeOption`, so they do not collide with
