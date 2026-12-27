@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.0.5
+
+- Added: Rich text answers carry their custom tags as data: `RichText.CustomTags` with the tag's name, attributes, text
+  and the tags inside it (`RichTextCustomTag`, `RichTextCustomTagAttribute`).
+- Updated: The client is generated from the kernel contract `82b785ec3564` (se7enxweb/exponential main).
+- Fixed: The contract sync retries transient GitHub failures.
+
 ## 0.0.4
 
 - Added: The draft writes of the editorial feature set (`EditorialDraftsCreateAsync`, `EditorialDraftsUpdateAsync`,
